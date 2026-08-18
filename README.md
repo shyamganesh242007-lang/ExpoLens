@@ -1,16 +1,53 @@
-# React + Vite
+# ExpoLens AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+AI-Assisted Competition Management & Evaluation Platform
 
-Currently, two official plugins are available:
+ExpoLens AI is a multi-event competition platform that helps organizers
+create competitions, manage participants, collect project submissions,
+evaluate projects, and publish results.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🌐 Live Demo
 
-## React Compiler
+https://expo-lens.vercel.app
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the Oxlint configuration
+- Organizer authentication
+- Participant registration
+- Competition creation
+- Unique public competition join links
+- Team management
+- Project submission
+- Software & hardware project support
+- AI-assisted project analysis
+- Conceptual similarity detection
+- Judge evaluation
+- Automated ranking
+- Public leaderboard
+- Registration & submission schedules
+- Supabase Row Level Security
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🛠️ Tech Stack
+
+- React
+- Vite
+- Tailwind CSS
+- Supabase
+- React Router
+- AI-assisted evaluation
+
+## 🚀 Deployment
+
+Frontend: Vercel  
+Database & Authentication: Supabase  
+Source Code: GitHub
+
+## 🔗 Project Flow
+
+Organizer
+→ Create Competition
+→ Generate Unique Join Link
+→ Participants Register
+→ Submit Projects
+→ Evaluation
+→ Ranking & Leaderboard
