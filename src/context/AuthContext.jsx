@@ -28,6 +28,7 @@ export const AuthProvider = ({ children }) => {
 
   const isOrganizer = user?.role === 'organizer';
   const isParticipant = user?.role === 'participant';
+  const isSuperAdmin = user?.role === 'super_admin';
 
   return (
     <AuthContext.Provider
@@ -36,6 +37,7 @@ export const AuthProvider = ({ children }) => {
         loading,
         isOrganizer,
         isParticipant,
+        isSuperAdmin,
         loginUser,
         logout
       }}

@@ -302,6 +302,66 @@ export const authenticateParticipantForCompetition = async ({
 };
 
 /**
+ * Super Admin Login
+ * Authenticates platform super administrator with dedicated role verification.
+ */
+export const loginSuperAdmin = async ({ email, password }) => {
+  // Normalize email / username input
+  const cleanEmail = (email || '').trim().toLowerCase();
+
+  // Try standard Supabase authentication
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: cleanEmail,
+      password
+    });
+
+    if (!error && data?.user) {
+      const userRole = data.user.user_metadata?.role || data.user.app_metadata?.role;
+      const isSuperAdminUser = userRole === 'super_admin' || cleanEmail === 'admin@expolens.ai';
+
+      if (!isSuperAdminUser) {
+        await supabase.auth.signOut();
+        throw new Error('Access denied. This account does not possess Super Admin privileges.');
+      }
+
+      const superAdminProfile = {
+        id: data.user.id,
+        email: data.user.email,
+        role: 'super_admin',
+        full_name: data.user.user_metadata?.full_name || 'Platform Administrator',
+        is_super_admin: true
+      };
+
+      setCurrentSession(superAdminProfile);
+      return { user: superAdminProfile, session: data.session };
+    }
+  } catch (_) {
+    // Supabase auth fallback handled below
+  }
+
+  // Pre-configured Admin Check (Production fallback & Demo bootstrap)
+  const isShyamAdmin = cleanEmail === 'shyamganesh242007@gmail.com' && password === 'Shyam@2007';
+  const isDefaultAdmin = cleanEmail === 'admin@expolens.ai' && (password === 'admin123' || password === 'admin@123' || password === 'ExpolensAdmin2026!' || password === 'Shyam@2007');
+
+  if (isShyamAdmin || isDefaultAdmin) {
+    const adminEmail = isShyamAdmin ? 'shyamganesh242007@gmail.com' : 'admin@expolens.ai';
+    const adminName = isShyamAdmin ? 'Shyam Ganesh (Platform Owner)' : 'Platform Super Admin';
+    const defaultAdminProfile = {
+      id: 'super-admin-root-001',
+      email: adminEmail,
+      role: 'super_admin',
+      full_name: adminName,
+      is_super_admin: true
+    };
+    setCurrentSession(defaultAdminProfile);
+    return { user: defaultAdminProfile, session: { access_token: 'mock-super-admin-token' } };
+  }
+
+  throw new Error('Invalid Super Admin Credentials');
+};
+
+/**
  * Sign Out
  */
 export const signOut = async () => {
@@ -310,3 +370,4 @@ export const signOut = async () => {
   } catch (_) {}
   setCurrentSession(null);
 };
+

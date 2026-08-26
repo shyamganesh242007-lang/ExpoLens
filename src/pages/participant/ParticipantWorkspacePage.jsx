@@ -83,46 +83,49 @@ export const ParticipantWorkspacePage = () => {
   const displayTeam = participantInfo?.team_name || user.team_name;
 
   return (
-    <div className="min-h-screen flex flex-col bg-bgDark">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 relative overflow-hidden">
+      {/* Ambient Blue Radial Glows */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-b from-blue-500/10 via-cyan-400/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+
       <Navbar competitionTitle={competition.title} slug={slug} />
 
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 relative z-10">
         {/* Welcome Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span className="text-xs font-bold text-accentEmerald uppercase tracking-wider">
+            <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">
               Participant Workspace
             </span>
-            <h1 className="text-3xl font-extrabold text-textMain tracking-tight mt-1">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
               {competition.title}
             </h1>
-            <p className="text-textSecondary text-sm mt-1">
-              Welcome, <span className="text-textMain font-semibold">{displayName}</span>
+            <p className="text-slate-500 text-sm mt-1">
+              Welcome, <span className="text-slate-900 font-semibold">{displayName}</span>
               {displayTeam ? ` (${displayTeam})` : ''}
             </p>
           </div>
 
           <div className="flex items-center space-x-3">
             <Badge variant={status}>{status}</Badge>
-            <Badge variant="active">Membership Active</Badge>
+            <Badge variant="active">Active Participant</Badge>
           </div>
         </div>
 
         {/* Schedule Status Banner */}
         {isSubmissionClosed ? (
-          <div className="mb-6 p-4 rounded-2xl bg-amber-950/30 border border-amber-500/30 flex items-center space-x-3 text-amber-300 text-sm">
-            <Lock className="w-5 h-5 text-amber-400 shrink-0" />
+          <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-center space-x-3 text-amber-900 text-sm shadow-sm">
+            <Lock className="w-5 h-5 text-amber-600 shrink-0" />
             <div>
               <strong className="block font-bold">Project submission deadline has passed.</strong>
-              <span className="text-xs text-textSecondary">Submissions and edits are closed for this event.</span>
+              <span className="text-xs text-slate-600">Submissions and edits are closed for this event.</span>
             </div>
           </div>
         ) : (
-          <div className="mb-6 p-3.5 rounded-2xl bg-primaryEmerald/10 border border-primaryEmerald/30 flex items-center space-x-3 text-xs text-primaryEmerald font-semibold">
-            <Clock className="w-4.5 h-4.5 shrink-0 text-accentEmerald" />
+          <div className="mb-6 p-4 rounded-2xl bg-blue-50 border border-blue-200 flex items-center space-x-3 text-xs text-blue-800 font-semibold shadow-sm">
+            <Clock className="w-4.5 h-4.5 shrink-0 text-blue-600" />
             <span>{deadlineStatus.message}</span>
             {competition.submission_deadline_at && (
-              <span className="text-textSecondary font-normal ml-auto">
+              <span className="text-slate-500 font-normal ml-auto">
                 Deadline: {formatDateTime(competition.submission_deadline_at)}
               </span>
             )}
@@ -131,55 +134,55 @@ export const ParticipantWorkspacePage = () => {
 
         {/* Status Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <Card className="flex items-center space-x-4 border-borderDark/80">
-            <div className="w-12 h-12 rounded-2xl bg-accentEmerald/15 flex items-center justify-center text-accentEmerald">
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 shadow-sm flex items-center space-x-4">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
               <CheckCircle className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-xs text-textSecondary font-medium">Registration Status</p>
-              <p className="text-lg font-extrabold text-textMain">Registered</p>
+              <p className="text-xs text-slate-500 font-medium">Registration Status</p>
+              <p className="text-lg font-extrabold text-slate-900">Registered</p>
             </div>
-          </Card>
+          </div>
 
-          <Card className="flex items-center space-x-4 border-borderDark/80">
-            <div className="w-12 h-12 rounded-2xl bg-primaryEmerald/15 flex items-center justify-center text-primaryEmerald">
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 shadow-sm flex items-center space-x-4">
+            <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
               <FileText className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-xs text-textSecondary font-medium">Submission Status</p>
-              <p className="text-lg font-extrabold text-textMain">
+              <p className="text-xs text-slate-500 font-medium">Submission Status</p>
+              <p className="text-lg font-extrabold text-slate-900">
                 {submission ? 'Submitted' : 'Not Submitted'}
               </p>
             </div>
-          </Card>
+          </div>
 
-          <Card className="flex items-center space-x-4 border-borderDark/80">
-            <div className="w-12 h-12 rounded-2xl bg-blue-500/15 flex items-center justify-center text-blue-400">
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-5 sm:p-6 shadow-sm flex items-center space-x-4">
+            <div className="w-12 h-12 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600">
               <Calendar className="w-6 h-6" />
             </div>
             <div>
-              <p className="text-xs text-textSecondary font-medium">Event Date</p>
-              <p className="text-lg font-extrabold text-textMain">{formatDate(competition.event_date)}</p>
+              <p className="text-xs text-slate-500 font-medium">Event Date</p>
+              <p className="text-lg font-extrabold text-slate-900">{formatDate(competition.event_date)}</p>
             </div>
-          </Card>
+          </div>
         </div>
 
         {/* Submission Action Card */}
-        <Card className="border-borderDark/80">
-          <div className="flex items-center justify-between mb-4 pb-4 border-b border-borderDark/60">
-            <h2 className="text-xl font-bold text-textMain tracking-tight">Your Project Submission</h2>
+        <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+            <h2 className="text-xl font-bold text-slate-900 tracking-tight">Your Project Submission</h2>
             {submission && <Badge variant="submitted">Submitted</Badge>}
           </div>
 
           {!submission ? (
-            <div className="text-center py-10">
-              <div className="w-14 h-14 rounded-2xl bg-cardDark border border-borderDark flex items-center justify-center mx-auto mb-3 text-primaryEmerald">
-                {isSubmissionClosed ? <Lock className="w-7 h-7 text-blue-400" /> : <PlusCircle className="w-7 h-7" />}
+            <div className="text-center py-12">
+              <div className="w-16 h-16 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center mx-auto mb-4 text-blue-600">
+                {isSubmissionClosed ? <Lock className="w-8 h-8 text-slate-400" /> : <PlusCircle className="w-8 h-8" />}
               </div>
-              <h3 className="text-lg font-bold text-textMain">
+              <h3 className="text-lg font-bold text-slate-900">
                 {isSubmissionClosed ? 'Submissions Closed' : 'No project submitted yet'}
               </h3>
-              <p className="text-textSecondary text-sm max-w-md mx-auto mt-1 mb-6">
+              <p className="text-slate-500 text-sm max-w-md mx-auto mt-1 mb-6 leading-relaxed">
                 {isSubmissionClosed
                   ? 'Project submissions are closed because the deadline has passed or the competition has ended.'
                   : 'Submit your project title, problem statement, proposed solution, tech stack, and GitHub repository.'}
@@ -195,36 +198,36 @@ export const ParticipantWorkspacePage = () => {
           ) : (
             <div className="space-y-6">
               <div>
-                <span className="text-xs font-bold text-accentEmerald uppercase tracking-wider">
+                <span className="text-xs font-bold text-blue-700 uppercase tracking-wider">
                   Project Title
                 </span>
-                <h3 className="text-2xl font-extrabold text-textMain mt-1">
+                <h3 className="text-2xl font-extrabold text-slate-900 mt-1">
                   {submission.project_title}
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-bgDark p-4 rounded-xl border border-borderDark/60">
-                  <span className="text-xs font-bold text-textSecondary uppercase tracking-wider block mb-1">
+                <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                  <span className="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-1">
                     Problem Statement
                   </span>
-                  <p className="text-textSecondary text-sm line-clamp-4 leading-relaxed">
+                  <p className="text-slate-600 text-xs line-clamp-4 leading-relaxed">
                     {submission.problem_statement}
                   </p>
                 </div>
 
-                <div className="bg-bgDark p-4 rounded-xl border border-borderDark/60">
-                  <span className="text-xs font-bold text-textSecondary uppercase tracking-wider block mb-1">
+                <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                  <span className="text-xs font-bold text-blue-700 uppercase tracking-wider block mb-1">
                     Proposed Solution
                   </span>
-                  <p className="text-textSecondary text-sm line-clamp-4 leading-relaxed">
+                  <p className="text-slate-600 text-xs line-clamp-4 leading-relaxed">
                     {submission.proposed_solution}
                   </p>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-4 border-t border-borderDark/60 flex items-center justify-end space-x-3">
+              <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-3">
                 <Link to={`/join/${slug}/my-submission`}>
                   <Button variant="primary" icon={Eye}>
                     View Details & Evaluation Results
@@ -232,7 +235,7 @@ export const ParticipantWorkspacePage = () => {
                 </Link>
                 {!isSubmissionClosed && (
                   <Link to={`/join/${slug}/submit`}>
-                    <Button variant="outline" icon={Edit3}>
+                    <Button variant="secondary" icon={Edit3}>
                       Edit Submission
                     </Button>
                   </Link>
@@ -240,7 +243,7 @@ export const ParticipantWorkspacePage = () => {
               </div>
             </div>
           )}
-        </Card>
+        </div>
       </main>
 
       <Footer />

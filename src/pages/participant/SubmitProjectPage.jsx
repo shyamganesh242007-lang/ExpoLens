@@ -176,57 +176,60 @@ export const SubmitProjectPage = () => {
   if (!competition) return null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-bgDark">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 relative overflow-hidden">
+      {/* Ambient Blue Radial Glows */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-b from-blue-500/10 via-cyan-400/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+
       <Navbar competitionTitle={competition.title} slug={slug} />
 
-      <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 relative z-10">
         <div className="mb-6 flex items-center justify-between">
-          <Link to={`/join/${slug}/workspace`} className="text-xs font-semibold text-textSecondary hover:text-primaryEmerald transition-colors">
+          <Link to={`/join/${slug}/workspace`} className="text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors inline-flex items-center gap-1">
             ← Back to Workspace
           </Link>
         </div>
 
         <div className="mb-6">
-          <h1 className="text-3xl font-extrabold text-textMain tracking-tight">
+          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
             Submit / Edit Project Details
           </h1>
-          <p className="text-textSecondary text-sm mt-1">
-            Competition: <strong className="text-textMain font-semibold">{competition.title}</strong>
+          <p className="text-slate-500 text-sm mt-1">
+            Competition: <strong className="text-slate-900 font-semibold">{competition.title}</strong>
           </p>
         </div>
 
         {/* Schedule Status Banner */}
         {isSubmissionBlocked ? (
-          <div className="mb-6 p-4 rounded-2xl bg-amber-950/30 border border-amber-500/30 flex items-center space-x-3 text-amber-300 text-sm">
-            <Lock className="w-5 h-5 text-amber-400 shrink-0" />
+          <div className="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-center space-x-3 text-amber-900 text-sm shadow-sm">
+            <Lock className="w-5 h-5 text-amber-600 shrink-0" />
             <div>
               <strong className="block font-bold">Project submission deadline has passed.</strong>
-              <span className="text-xs text-textSecondary">
+              <span className="text-xs text-slate-600">
                 Submissions and edits are closed for this competition.
               </span>
             </div>
           </div>
         ) : (
-          <div className="mb-6 p-3 rounded-xl bg-primaryEmerald/10 border border-primaryEmerald/30 flex items-center space-x-2.5 text-xs text-primaryEmerald font-semibold">
-            <Clock className="w-4 h-4 shrink-0 text-accentEmerald" />
+          <div className="mb-6 p-4 rounded-2xl bg-blue-50 border border-blue-200 flex items-center space-x-3 text-xs text-blue-800 font-semibold shadow-sm">
+            <Clock className="w-4 h-4 shrink-0 text-blue-600" />
             <span>{deadlineStatus.message}</span>
             {competition.submission_deadline_at && (
-              <span className="text-textSecondary font-normal ml-auto">
+              <span className="text-slate-500 font-normal ml-auto">
                 Deadline: {formatDateTime(competition.submission_deadline_at)}
               </span>
             )}
           </div>
         )}
 
-        <Card>
+        <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm">
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Team Name */}
             <div>
-              <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                 Team Name (Event Specific)
               </label>
               <div className="relative">
-                <Users className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                <Users className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
                   type="text"
                   name="teamName"
@@ -234,8 +237,8 @@ export const SubmitProjectPage = () => {
                   onChange={handleChange}
                   placeholder="e.g. Team Alpha"
                   disabled={isSubmissionBlocked}
-                  className={`w-full pl-10 pr-4 py-3 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors ${
-                    isSubmissionBlocked ? 'opacity-60 cursor-not-allowed' : ''
+                  className={`w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm ${
+                    isSubmissionBlocked ? 'opacity-60 cursor-not-allowed bg-slate-50' : ''
                   }`}
                 />
               </div>
@@ -243,11 +246,11 @@ export const SubmitProjectPage = () => {
 
             {/* Project Title */}
             <div>
-              <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                 Project Title *
               </label>
               <div className="relative">
-                <FileText className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                <FileText className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
                   type="text"
                   name="projectTitle"
@@ -255,8 +258,8 @@ export const SubmitProjectPage = () => {
                   onChange={handleChange}
                   placeholder="e.g. AI-Powered Crop Disease Detection System"
                   disabled={isSubmissionBlocked}
-                  className={`w-full pl-10 pr-4 py-3 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors ${
-                    isSubmissionBlocked ? 'opacity-60 cursor-not-allowed' : ''
+                  className={`w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm ${
+                    isSubmissionBlocked ? 'opacity-60 cursor-not-allowed bg-slate-50' : ''
                   }`}
                   required
                 />
@@ -265,7 +268,7 @@ export const SubmitProjectPage = () => {
 
             {/* Project Type Selection */}
             <div>
-              <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                 Project Type *
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -273,49 +276,49 @@ export const SubmitProjectPage = () => {
                   type="button"
                   onClick={() => handleSelectProjectType('software')}
                   disabled={isSubmissionBlocked}
-                  className={`p-3.5 rounded-xl border text-left flex flex-col items-center justify-center gap-2 transition-all ${
+                  className={`p-4 rounded-2xl border text-left flex flex-col items-center justify-center gap-2 transition-all shadow-sm ${
                     formData.projectType === 'software'
-                      ? 'bg-primaryEmerald/15 border-primaryEmerald text-primaryEmerald font-bold'
-                      : 'bg-bgDark border-borderDark text-textSecondary hover:text-textMain'
+                      ? 'bg-blue-50 border-blue-500 text-blue-700 font-bold shadow-md'
+                      : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300'
                   } ${isSubmissionBlocked ? 'opacity-60 cursor-not-allowed' : ''}`}
                 >
-                  <Monitor className="w-5 h-5" />
-                  <span className="text-xs">Software</span>
+                  <Monitor className="w-5 h-5 text-blue-600" />
+                  <span className="text-xs font-semibold">Software</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleSelectProjectType('hardware')}
                   disabled={isSubmissionBlocked}
-                  className={`p-3.5 rounded-xl border text-left flex flex-col items-center justify-center gap-2 transition-all ${
+                  className={`p-4 rounded-2xl border text-left flex flex-col items-center justify-center gap-2 transition-all shadow-sm ${
                     formData.projectType === 'hardware'
-                      ? 'bg-accentEmerald/15 border-accentEmerald text-accentEmerald font-bold'
-                      : 'bg-bgDark border-borderDark text-textSecondary hover:text-textMain'
+                      ? 'bg-amber-50 border-amber-500 text-amber-800 font-bold shadow-md'
+                      : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300'
                   } ${isSubmissionBlocked ? 'opacity-60 cursor-not-allowed' : ''}`}
                 >
-                  <Cpu className="w-5 h-5" />
-                  <span className="text-xs">Hardware</span>
+                  <Cpu className="w-5 h-5 text-amber-600" />
+                  <span className="text-xs font-semibold">Hardware</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleSelectProjectType('hybrid')}
                   disabled={isSubmissionBlocked}
-                  className={`p-3.5 rounded-xl border text-left flex flex-col items-center justify-center gap-2 transition-all ${
+                  className={`p-4 rounded-2xl border text-left flex flex-col items-center justify-center gap-2 transition-all shadow-sm ${
                     formData.projectType === 'hybrid'
-                      ? 'bg-blue-500/15 border-blue-400 text-blue-400 font-bold'
-                      : 'bg-bgDark border-borderDark text-textSecondary hover:text-textMain'
+                      ? 'bg-purple-50 border-purple-500 text-purple-700 font-bold shadow-md'
+                      : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300'
                   } ${isSubmissionBlocked ? 'opacity-60 cursor-not-allowed' : ''}`}
                 >
-                  <Layers className="w-5 h-5" />
-                  <span className="text-xs">Hardware + Software</span>
+                  <Layers className="w-5 h-5 text-purple-600" />
+                  <span className="text-xs font-semibold">Hardware + Software</span>
                 </button>
               </div>
             </div>
 
             {/* Problem Statement */}
             <div>
-              <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                 Problem Statement *
               </label>
               <textarea
@@ -325,8 +328,8 @@ export const SubmitProjectPage = () => {
                 onChange={handleChange}
                 placeholder="Explain the real-world problem your project addresses..."
                 disabled={isSubmissionBlocked}
-                className={`w-full px-4 py-3 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors ${
-                  isSubmissionBlocked ? 'opacity-60 cursor-not-allowed' : ''
+                className={`w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm ${
+                  isSubmissionBlocked ? 'opacity-60 cursor-not-allowed bg-slate-50' : ''
                 }`}
                 required
               />
@@ -334,7 +337,7 @@ export const SubmitProjectPage = () => {
 
             {/* Proposed Solution */}
             <div>
-              <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                 Proposed Solution *
               </label>
               <textarea
@@ -344,8 +347,8 @@ export const SubmitProjectPage = () => {
                 onChange={handleChange}
                 placeholder="Describe your technical methodology, system design, and expected impact..."
                 disabled={isSubmissionBlocked}
-                className={`w-full px-4 py-3 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors ${
-                  isSubmissionBlocked ? 'opacity-60 cursor-not-allowed' : ''
+                className={`w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm ${
+                  isSubmissionBlocked ? 'opacity-60 cursor-not-allowed bg-slate-50' : ''
                 }`}
                 required
               />
@@ -353,11 +356,11 @@ export const SubmitProjectPage = () => {
 
             {/* Tech Stack */}
             <div>
-              <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                 Technologies / Components Used
               </label>
               <div className="relative">
-                <Code className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                <Code className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
                   type="text"
                   name="techStack"
@@ -365,8 +368,8 @@ export const SubmitProjectPage = () => {
                   onChange={handleChange}
                   placeholder="e.g. Python, TensorFlow, ESP32, React (comma separated)"
                   disabled={isSubmissionBlocked}
-                  className={`w-full pl-10 pr-4 py-3 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors ${
-                    isSubmissionBlocked ? 'opacity-60 cursor-not-allowed' : ''
+                  className={`w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm ${
+                    isSubmissionBlocked ? 'opacity-60 cursor-not-allowed bg-slate-50' : ''
                   }`}
                 />
               </div>
@@ -376,11 +379,11 @@ export const SubmitProjectPage = () => {
             {formData.projectType !== 'hardware' && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                     GitHub Repository URL
                   </label>
                   <div className="relative">
-                    <Github className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                    <Github className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                     <input
                       type="url"
                       name="githubUrl"
@@ -388,19 +391,19 @@ export const SubmitProjectPage = () => {
                       onChange={handleChange}
                       placeholder="https://github.com/username/repo"
                       disabled={isSubmissionBlocked}
-                      className={`w-full pl-10 pr-4 py-3 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors ${
-                        isSubmissionBlocked ? 'opacity-60 cursor-not-allowed' : ''
+                      className={`w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm ${
+                        isSubmissionBlocked ? 'opacity-60 cursor-not-allowed bg-slate-50' : ''
                       }`}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                     Live Demo URL
                   </label>
                   <div className="relative">
-                    <ExternalLink className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                    <ExternalLink className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                     <input
                       type="url"
                       name="demoUrl"
@@ -408,8 +411,8 @@ export const SubmitProjectPage = () => {
                       onChange={handleChange}
                       placeholder="https://your-demo-app.com"
                       disabled={isSubmissionBlocked}
-                      className={`w-full pl-10 pr-4 py-3 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors ${
-                        isSubmissionBlocked ? 'opacity-60 cursor-not-allowed' : ''
+                      className={`w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm ${
+                        isSubmissionBlocked ? 'opacity-60 cursor-not-allowed bg-slate-50' : ''
                       }`}
                     />
                   </div>
@@ -417,7 +420,7 @@ export const SubmitProjectPage = () => {
               </div>
             )}
 
-            <div className="pt-4 border-t border-borderDark/60 flex justify-end space-x-3">
+            <div className="pt-4 border-t border-slate-100 flex justify-end space-x-3">
               <Link to={`/join/${slug}/workspace`}>
                 <Button type="button" variant="ghost">
                   Cancel
@@ -428,7 +431,7 @@ export const SubmitProjectPage = () => {
               </Button>
             </div>
           </form>
-        </Card>
+        </div>
       </main>
 
       <Footer />

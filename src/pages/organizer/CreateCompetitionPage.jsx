@@ -175,21 +175,24 @@ export const CreateCompetitionPage = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-bgDark">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 relative overflow-hidden">
+      {/* Ambient Blue Radial Glows */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-b from-blue-500/10 via-cyan-400/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+
       <Navbar />
 
-      <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="mb-6">
+      <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 relative z-10">
+        <div className="mb-8">
           <Link
             to={isEdit ? `/organizer/competitions/${id}` : '/organizer/dashboard'}
-            className="text-xs font-semibold text-textSecondary hover:text-primaryEmerald transition-colors"
+            className="text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors inline-flex items-center gap-1 mb-2"
           >
             ← Back to {isEdit ? 'Event Management' : 'Dashboard'}
           </Link>
-          <h1 className="text-3xl font-extrabold text-textMain tracking-tight mt-2">
+          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
             {isEdit ? 'Edit Competition Details' : 'Create Competition Event'}
           </h1>
-          <p className="text-textSecondary text-sm mt-1">
+          <p className="text-slate-500 text-sm mt-1">
             {isEdit
               ? 'Update event title, event schedule, description, and guidelines without affecting participant data or join link.'
               : 'Set up an event, publish guidelines, configure event schedule, and generate a unique join link for participants.'}
@@ -197,32 +200,32 @@ export const CreateCompetitionPage = () => {
         </div>
 
         {createdComp ? (
-          <Card className="border-primaryEmerald/40 bg-cardDark/95 text-center py-10 px-6">
-            <div className="w-16 h-16 rounded-2xl bg-primaryEmerald/15 border border-primaryEmerald/30 flex items-center justify-center mx-auto mb-4 text-primaryEmerald">
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-10 shadow-xl text-center">
+            <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto mb-4 text-emerald-600 shadow-sm">
               <CheckCircle2 className="w-9 h-9" />
             </div>
 
-            <h2 className="text-2xl font-extrabold text-textMain">Competition Published!</h2>
-            <p className="text-textSecondary text-sm mt-1 mb-6">
-              <strong className="text-textMain font-semibold">{createdComp.title}</strong> is now live. Share the unique link below with your student participants.
+            <h2 className="text-2xl font-extrabold text-slate-900">Competition Published!</h2>
+            <p className="text-slate-500 text-sm mt-1 mb-6">
+              <strong className="text-slate-900 font-semibold">{createdComp.title}</strong> is now live. Share the unique link below with your student participants.
             </p>
 
             {/* Generated Link Box */}
-            <div className="bg-bgDark border border-borderDark rounded-2xl p-4 mb-8 text-left max-w-xl mx-auto">
-              <span className="text-xs font-bold text-accentEmerald uppercase tracking-wider block mb-1">
+            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 mb-8 text-left max-w-xl mx-auto">
+              <span className="text-xs font-bold text-blue-700 uppercase tracking-wider block mb-2">
                 Unique Participant Join Link
               </span>
-              <div className="flex items-center justify-between gap-3 bg-cardDark px-3.5 py-2.5 rounded-xl border border-borderDark/80">
-                <span className="text-sm font-mono text-primaryEmerald truncate">
+              <div className="flex items-center justify-between gap-3 bg-white px-4 py-3 rounded-xl border border-slate-200 shadow-sm">
+                <span className="text-sm font-mono text-blue-600 font-medium truncate">
                   {`${window.location.origin}/join/${createdComp.slug}`}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyLink}
-                  className="flex items-center space-x-1.5 px-3 py-1.5 bg-primaryEmerald hover:bg-accentEmerald text-bgDark rounded-lg text-xs font-bold transition-colors shrink-0"
+                  className="flex items-center space-x-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition-all shrink-0 shadow-sm active:scale-95"
                 >
                   {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copied ? 'Copied' : 'Copy Link'}</span>
+                  <span>{copied ? 'Copied!' : 'Copy Link'}</span>
                 </button>
               </div>
             </div>
@@ -239,61 +242,61 @@ export const CreateCompetitionPage = () => {
                 </Button>
               </Link>
             </div>
-          </Card>
+          </div>
         ) : (
-          <Card>
+          <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                   Competition Title *
                 </label>
                 <div className="relative">
-                  <Trophy className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                  <Trophy className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                   <input
                     type="text"
                     name="title"
                     value={formData.title}
                     onChange={handleChange}
                     placeholder="e.g. IFET Expo 2026 or AI Innovation Hackathon"
-                    className="w-full pl-10 pr-4 py-3 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors"
+                    className="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                   Event Date
                 </label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                  <Calendar className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                   <input
                     type="date"
                     name="eventDate"
                     value={formData.eventDate}
                     onChange={handleChange}
-                    className="w-full pl-10 pr-4 py-3 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors"
+                    className="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                   />
                 </div>
               </div>
 
               {/* EVENT SCHEDULE SECTION */}
-              <div className="bg-bgDark/60 p-5 rounded-2xl border border-borderDark/80 space-y-5">
-                <div className="flex items-center space-x-2 pb-2 border-b border-borderDark/60">
-                  <Clock className="w-4 h-4 text-accentEmerald" />
-                  <h3 className="text-sm font-bold text-textMain uppercase tracking-wider">
-                    EVENT SCHEDULE <span className="text-textSecondary text-xs font-normal lowercase">(optional)</span>
+              <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 space-y-5">
+                <div className="flex items-center space-x-2 pb-2 border-b border-slate-200">
+                  <Clock className="w-4 h-4 text-blue-600" />
+                  <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                    Event Schedule <span className="text-slate-500 font-normal lowercase">(optional)</span>
                   </h3>
                 </div>
 
                 {/* 1. Registration Window */}
                 <div>
-                  <span className="text-xs font-bold text-primaryEmerald uppercase tracking-wider block mb-3">
-                    REGISTRATION WINDOW
+                  <span className="text-xs font-bold text-blue-700 uppercase tracking-wider block mb-3">
+                    Registration Window
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-textSecondary mb-1.5">
+                      <label className="block text-xs font-semibold text-slate-600 mb-1.5">
                         Registration Start
                       </label>
                       <input
@@ -301,11 +304,11 @@ export const CreateCompetitionPage = () => {
                         name="registrationStartAt"
                         value={formData.registrationStartAt}
                         onChange={handleChange}
-                        className="w-full px-3.5 py-2.5 bg-cardDark border border-borderDark rounded-xl text-textMain text-xs font-mono focus:outline-none focus:border-primaryEmerald transition-colors"
+                        className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 text-xs font-mono focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-textSecondary mb-1.5">
+                      <label className="block text-xs font-semibold text-slate-600 mb-1.5">
                         Registration End
                       </label>
                       <input
@@ -313,7 +316,7 @@ export const CreateCompetitionPage = () => {
                         name="registrationEndAt"
                         value={formData.registrationEndAt}
                         onChange={handleChange}
-                        className="w-full px-3.5 py-2.5 bg-cardDark border border-borderDark rounded-xl text-textMain text-xs font-mono focus:outline-none focus:border-primaryEmerald transition-colors"
+                        className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 text-xs font-mono focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                       />
                     </div>
                   </div>
@@ -321,11 +324,11 @@ export const CreateCompetitionPage = () => {
 
                 {/* 2. Project Submission */}
                 <div>
-                  <span className="text-xs font-bold text-blue-400 uppercase tracking-wider block mb-3">
-                    PROJECT SUBMISSION
+                  <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider block mb-3">
+                    Project Submission Deadline
                   </span>
                   <div>
-                    <label className="block text-xs font-semibold text-textSecondary mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-600 mb-1.5">
                       Submission Deadline
                     </label>
                     <input
@@ -333,14 +336,14 @@ export const CreateCompetitionPage = () => {
                       name="submissionDeadlineAt"
                       value={formData.submissionDeadlineAt}
                       onChange={handleChange}
-                      className="w-full px-3.5 py-2.5 bg-cardDark border border-borderDark rounded-xl text-textMain text-xs font-mono focus:outline-none focus:border-primaryEmerald transition-colors"
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 text-xs font-mono focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                     />
                   </div>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                   Description *
                 </label>
                 <textarea
@@ -349,13 +352,13 @@ export const CreateCompetitionPage = () => {
                   value={formData.description}
                   onChange={handleChange}
                   placeholder="Describe the competition objectives, eligible domains, and key criteria..."
-                  className="w-full px-4 py-3 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors"
+                  className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                   Rules & Guidelines
                 </label>
                 <textarea
@@ -364,11 +367,11 @@ export const CreateCompetitionPage = () => {
                   value={formData.rules}
                   onChange={handleChange}
                   placeholder="List guidelines for project submission, team size, code repository links, demo video requirements..."
-                  className="w-full px-4 py-3 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors"
+                  className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                 />
               </div>
 
-              <div className="pt-4 border-t border-borderDark/60 flex justify-end space-x-3">
+              <div className="pt-4 border-t border-slate-100 flex justify-end space-x-3">
                 <Link to={isEdit ? `/organizer/competitions/${id}` : '/organizer/dashboard'}>
                   <Button type="button" variant="ghost">
                     Cancel
@@ -379,7 +382,7 @@ export const CreateCompetitionPage = () => {
                 </Button>
               </div>
             </form>
-          </Card>
+          </div>
         )}
       </main>
 

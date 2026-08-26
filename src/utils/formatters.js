@@ -29,43 +29,49 @@ export const formatProjectType = (type) => {
 };
 
 /**
- * Calculates effective competition lifecycle status dynamically based on event_date:
- * - 'upcoming': event_date is in the future
- * - 'active': event_date is today
- * - 'completed': event_date is in the past
+ * Standardized Event Status Calculator (Based strictly on single event_date):
+ * - today === event_date -> 'Ongoing' / 'ONGOING'
+ * - today < event_date -> 'Upcoming' / 'UPCOMING'
+ * - today > event_date -> 'Completed' / 'COMPLETED'
  */
-export const getCompetitionLifecycleStatus = (eventDateStr) => {
-  if (!eventDateStr) return 'active';
+export const getEventStatus = (eventOrDate) => {
+  if (!eventOrDate) return 'Upcoming';
 
-  // Get local YYYY-MM-DD for today
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  const todayStr = `${year}-${month}-${day}`;
+  const rawDate = typeof eventOrDate === 'object' && eventOrDate !== null
+    ? (eventOrDate.event_date || eventOrDate.created_at)
+    : eventOrDate;
 
-  // Normalize eventDateStr to YYYY-MM-DD
-  const eventDateClean = String(eventDateStr).split('T')[0];
+  if (!rawDate) return 'Upcoming';
 
-  if (eventDateClean > todayStr) {
-    return 'upcoming';
-  } else if (eventDateClean === todayStr) {
-    return 'active';
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const eventDate = new Date(rawDate);
+  if (isNaN(eventDate.getTime())) return 'Upcoming';
+  eventDate.setHours(0, 0, 0, 0);
+
+  if (today.getTime() === eventDate.getTime()) {
+    return 'Ongoing';
+  } else if (today.getTime() < eventDate.getTime()) {
+    return 'Upcoming';
   } else {
-    return 'completed';
+    return 'Completed';
   }
 };
 
 export const getEffectiveCompetitionStatus = (competition) => {
-  if (!competition) return 'active';
-  return getCompetitionLifecycleStatus(competition.event_date);
+  const status = getEventStatus(competition);
+  if (status === 'Ongoing') return 'active';
+  if (status === 'Upcoming') return 'upcoming';
+  return 'completed';
+};
+
+export const getCompetitionLifecycleStatus = (eventDateStr) => {
+  return getEffectiveCompetitionStatus({ event_date: eventDateStr });
 };
 
 /**
- * Helper to check registration window status for a competition:
- * - 'NOT_OPEN': now < registration_start_at
- * - 'OPEN': registration_start_at <= now <= registration_end_at (or dates are null)
- * - 'CLOSED': now > registration_end_at
+ * Helper to check registration window status for a competition
  */
 export const getRegistrationScheduleStatus = (comp) => {
   if (!comp) return { status: 'OPEN', isAllowed: true, message: 'Registration is open.' };
@@ -102,22 +108,31 @@ export const getRegistrationScheduleStatus = (comp) => {
 };
 
 /**
- * Helper to check project submission deadline status for an already-registered participant:
- * - 'OPEN': now <= submission_deadline_at (or submission_deadline_at is null)
- * - 'CLOSED': now > submission_deadline_at
+ * Helper to check submission deadline window status for a competition
  */
 export const getSubmissionDeadlineStatus = (comp) => {
-  if (!comp) return { status: 'OPEN', isAllowed: true, message: 'Project submission is open.' };
+  if (!comp) return { status: 'OPEN', isAllowed: true, message: 'Submissions are open.' };
 
   const now = new Date().getTime();
 
+  if (comp.submission_start_at) {
+    const subStart = new Date(comp.submission_start_at).getTime();
+    if (!isNaN(subStart) && now < subStart) {
+      return {
+        status: 'NOT_OPEN',
+        isAllowed: false,
+        message: 'Submissions are not open yet.'
+      };
+    }
+  }
+
   if (comp.submission_deadline_at) {
-    const subDead = new Date(comp.submission_deadline_at).getTime();
-    if (!isNaN(subDead) && now > subDead) {
+    const subDeadline = new Date(comp.submission_deadline_at).getTime();
+    if (!isNaN(subDeadline) && now > subDeadline) {
       return {
         status: 'CLOSED',
         isAllowed: false,
-        message: 'Project submission deadline has passed.'
+        message: 'Submission deadline has passed.'
       };
     }
   }
@@ -125,6 +140,6 @@ export const getSubmissionDeadlineStatus = (comp) => {
   return {
     status: 'OPEN',
     isAllowed: true,
-    message: 'You are registered. Project submission is open.'
+    message: 'Submissions are open.'
   };
 };

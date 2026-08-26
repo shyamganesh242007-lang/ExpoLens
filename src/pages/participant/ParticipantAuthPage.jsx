@@ -110,43 +110,48 @@ export const ParticipantAuthPage = () => {
   if (!competition) return null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-bgDark">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 relative overflow-hidden">
+      {/* Ambient Blue Radial Glows */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-b from-blue-500/10 via-cyan-400/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 left-10 w-72 h-72 bg-blue-400/5 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute top-1/4 right-10 w-80 h-80 bg-cyan-400/5 rounded-full blur-2xl pointer-events-none" />
+
       <Navbar competitionTitle={competition.title} slug={slug} />
 
-      <main className="flex-1 flex items-center justify-center p-4 py-12">
+      <main className="flex-1 flex items-center justify-center p-4 py-12 relative z-10">
         <div className="w-full max-w-md">
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-accentEmerald/10 border border-accentEmerald/30 text-accentEmerald text-xs font-semibold mb-3">
-              <Trophy className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold mb-3 shadow-sm">
+              <Trophy className="w-3.5 h-3.5 text-blue-600" />
               <span>{competition.title}</span>
             </div>
-            <h1 className="text-3xl font-extrabold text-textMain tracking-tight">
+            <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
               {isSignUp ? 'Participant Registration' : 'Participant Login'}
             </h1>
-            <p className="text-textSecondary text-sm mt-2">
-              Access your workspace for <strong className="text-textMain">{competition.title}</strong>.
+            <p className="text-slate-600 text-sm mt-2">
+              Access your workspace for <strong className="text-slate-900">{competition.title}</strong>.
             </p>
           </div>
 
-          <Card className="shadow-2xl border-borderDark/80">
+          <Card className="shadow-xl border-slate-200/80 p-6 sm:p-8 bg-white">
             {/* Status Banners */}
             {isRegNotOpen && (
-              <div className="mb-6 p-3 rounded-xl bg-amber-950/30 border border-amber-500/30 flex items-center space-x-2.5 text-xs text-amber-300">
-                <Clock className="w-4 h-4 text-amber-400 shrink-0" />
+              <div className="mb-6 p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center space-x-2.5 text-xs text-amber-800">
+                <Clock className="w-4 h-4 text-amber-600 shrink-0" />
                 <span>Registration opens on {formatDateTime(competition.registration_start_at)}. Log in if already registered.</span>
               </div>
             )}
 
             {isRegClosed && (
-              <div className="mb-6 p-3 rounded-xl bg-blue-950/30 border border-blue-500/30 flex items-center space-x-2.5 text-xs text-blue-300">
-                <LockIcon className="w-4 h-4 text-blue-400 shrink-0" />
+              <div className="mb-6 p-3.5 rounded-xl bg-blue-50 border border-blue-200 flex items-center space-x-2.5 text-xs text-blue-800">
+                <LockIcon className="w-4 h-4 text-blue-600 shrink-0" />
                 <span>New registrations are closed for this event. Log in to access your workspace.</span>
               </div>
             )}
 
             {/* Toggle Tabs */}
-            <div className="grid grid-cols-2 p-1 bg-bgDark rounded-xl border border-borderDark mb-6">
+            <div className="grid grid-cols-2 p-1.5 bg-slate-100/80 rounded-xl border border-slate-200/80 mb-6">
               <button
                 type="button"
                 onClick={() => {
@@ -159,8 +164,8 @@ export const ParticipantAuthPage = () => {
                 disabled={!canRegisterNew}
                 className={`py-2 text-sm font-semibold rounded-lg transition-all ${
                   isSignUp
-                    ? 'bg-cardDark text-accentEmerald shadow-md'
-                    : 'text-textSecondary hover:text-textMain'
+                    ? 'bg-white text-blue-600 font-bold shadow-sm'
+                    : 'text-slate-500 hover:text-slate-800'
                 } ${!canRegisterNew ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
                 Register
@@ -170,8 +175,8 @@ export const ParticipantAuthPage = () => {
                 onClick={() => setIsSignUp(false)}
                 className={`py-2 text-sm font-semibold rounded-lg transition-all ${
                   !isSignUp
-                    ? 'bg-cardDark text-accentEmerald shadow-md'
-                    : 'text-textSecondary hover:text-textMain'
+                    ? 'bg-white text-blue-600 font-bold shadow-sm'
+                    : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
                 Login
@@ -182,36 +187,36 @@ export const ParticipantAuthPage = () => {
               {isSignUp && canRegisterNew && (
                 <>
                   <div>
-                    <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                       Full Name *
                     </label>
                     <div className="relative">
-                      <User className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                      <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                       <input
                         type="text"
                         name="fullName"
                         value={formData.fullName}
                         onChange={handleChange}
                         placeholder="Shyamganesh"
-                        className="w-full pl-10 pr-4 py-2.5 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-accentEmerald transition-colors"
+                        className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                         required={isSignUp}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                       Team Name (Optional)
                     </label>
                     <div className="relative">
-                      <Users className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                      <Users className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                       <input
                         type="text"
                         name="teamName"
                         value={formData.teamName}
                         onChange={handleChange}
                         placeholder="team alpha"
-                        className="w-full pl-10 pr-4 py-2.5 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-accentEmerald transition-colors"
+                        className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                       />
                     </div>
                   </div>
@@ -219,36 +224,36 @@ export const ParticipantAuthPage = () => {
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                   Participant Email *
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                  <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                   <input
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="student@institution.edu"
-                    className="w-full pl-10 pr-4 py-2.5 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-accentEmerald transition-colors"
+                    className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                   Password *
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                   <input
                     type="password"
                     name="password"
                     value={formData.password}
                     onChange={handleChange}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-4 py-2.5 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-accentEmerald transition-colors"
+                    className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                     required
                   />
                 </div>

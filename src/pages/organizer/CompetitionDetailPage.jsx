@@ -230,32 +230,35 @@ export const CompetitionDetailPage = () => {
   const status = getEffectiveCompetitionStatus(competition);
 
   return (
-    <div className="min-h-screen flex flex-col bg-bgDark">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 relative overflow-hidden">
+      {/* Ambient Blue Radial Glows */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-b from-blue-500/10 via-cyan-400/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+
       <Navbar competitionTitle={competition.title} slug={competition.slug} />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
         {/* Navigation Breadcrumb */}
         <div className="mb-4">
-          <Link to="/organizer/dashboard" className="text-xs font-semibold text-textSecondary hover:text-primaryEmerald transition-colors">
+          <Link to="/organizer/dashboard" className="text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors inline-flex items-center gap-1">
             ← Back to Dashboard
           </Link>
         </div>
 
         {/* Competition Banner Header */}
-        <Card className="mb-8 border-primaryEmerald/30 bg-cardDark/90">
+        <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm mb-8">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2">
               <div className="flex items-center space-x-3">
                 <Badge variant={status}>{status}</Badge>
-                <span className="text-xs text-textSecondary flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-accentEmerald" />
+                <span className="text-xs text-slate-500 flex items-center gap-1 font-medium">
+                  <Calendar className="w-3.5 h-3.5 text-blue-600" />
                   {formatDate(competition.event_date)}
                 </span>
               </div>
-              <h1 className="text-3xl font-extrabold text-textMain tracking-tight">
+              <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
                 {competition.title}
               </h1>
-              <p className="text-textSecondary text-sm max-w-3xl line-clamp-2">
+              <p className="text-slate-600 text-sm max-w-3xl line-clamp-2 leading-relaxed">
                 {competition.description}
               </p>
             </div>
@@ -264,10 +267,10 @@ export const CompetitionDetailPage = () => {
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="flex items-center space-x-2 px-4 py-2.5 bg-bgDark hover:bg-borderDark/60 border border-borderDark rounded-xl text-xs font-semibold text-textMain transition-colors"
+                className="flex items-center space-x-2 px-4 py-2.5 bg-white hover:bg-blue-50/70 border border-blue-500/30 rounded-xl text-xs font-semibold text-blue-600 transition-all shadow-sm active:scale-95"
               >
-                {copied ? <Check className="w-4 h-4 text-primaryEmerald" /> : <Copy className="w-4 h-4 text-accentEmerald" />}
-                <span>{copied ? 'Link Copied' : 'Copy Join Link'}</span>
+                {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-blue-600" />}
+                <span>{copied ? 'Link Copied!' : 'Copy Join Link'}</span>
               </button>
 
               <Link to={`/join/${competition.slug}`} target="_blank">
@@ -285,62 +288,62 @@ export const CompetitionDetailPage = () => {
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-borderDark/60 text-center">
-            <div>
-              <p className="text-xs text-textSecondary font-medium">Registered Participants</p>
-              <p className="text-xl font-extrabold text-primaryEmerald mt-0.5">{participants.length}</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-100 text-center">
+            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
+              <p className="text-xs text-slate-500 font-medium">Registered Participants</p>
+              <p className="text-2xl font-extrabold text-blue-600 mt-0.5">{participants.length}</p>
             </div>
-            <div>
-              <p className="text-xs text-textSecondary font-medium">Projects Submitted</p>
-              <p className="text-xl font-extrabold text-accentEmerald mt-0.5">{submissions.length}</p>
+            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
+              <p className="text-xs text-slate-500 font-medium">Projects Submitted</p>
+              <p className="text-2xl font-extrabold text-indigo-600 mt-0.5">{submissions.length}</p>
             </div>
-            <div>
-              <p className="text-xs text-textSecondary font-medium">AI Analyzed</p>
-              <p className="text-xl font-extrabold text-purple-400 mt-0.5">{aiAnalyses.length}</p>
+            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
+              <p className="text-xs text-slate-500 font-medium">AI Analyzed</p>
+              <p className="text-2xl font-extrabold text-purple-600 mt-0.5">{aiAnalyses.length}</p>
             </div>
-            <div>
-              <p className="text-xs text-textSecondary font-medium">Evaluated Projects</p>
-              <p className="text-xl font-extrabold text-blue-400 mt-0.5">{evaluations.length}</p>
+            <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
+              <p className="text-xs text-slate-500 font-medium">Evaluated Projects</p>
+              <p className="text-2xl font-extrabold text-emerald-600 mt-0.5">{evaluations.length}</p>
             </div>
           </div>
-        </Card>
+        </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-borderDark mb-6">
+        <div className="flex p-1.5 bg-slate-100/80 rounded-2xl border border-slate-200/80 mb-8 max-w-2xl">
           <button
             onClick={() => setActiveTab('submissions')}
-            className={`flex items-center space-x-2 py-3 px-5 font-bold text-sm border-b-2 transition-colors ${
+            className={`flex-1 flex items-center justify-center space-x-2 py-2.5 px-4 font-bold text-sm rounded-xl transition-all ${
               activeTab === 'submissions'
-                ? 'border-primaryEmerald text-primaryEmerald'
-                : 'border-transparent text-textSecondary hover:text-textMain'
+                ? 'bg-white text-blue-600 shadow-sm'
+                : 'text-slate-500 hover:text-slate-900'
             }`}
           >
             <FileText className="w-4 h-4" />
-            <span>Submissions Matrix ({submissions.length})</span>
+            <span>Submissions ({submissions.length})</span>
           </button>
 
           <button
             onClick={() => setActiveTab('rankings')}
-            className={`flex items-center space-x-2 py-3 px-5 font-bold text-sm border-b-2 transition-colors ${
+            className={`flex-1 flex items-center justify-center space-x-2 py-2.5 px-4 font-bold text-sm rounded-xl transition-all ${
               activeTab === 'rankings'
-                ? 'border-primaryEmerald text-primaryEmerald'
-                : 'border-transparent text-textSecondary hover:text-textMain'
+                ? 'bg-white text-blue-600 shadow-sm'
+                : 'text-slate-500 hover:text-slate-900'
             }`}
           >
             <Trophy className="w-4 h-4" />
-            <span>Rankings & Results ({rankingsData.ranked.length})</span>
+            <span>Leaderboard ({rankingsData.ranked.length})</span>
           </button>
 
           <button
             onClick={() => setActiveTab('participants')}
-            className={`flex items-center space-x-2 py-3 px-5 font-bold text-sm border-b-2 transition-colors ${
+            className={`flex-1 flex items-center justify-center space-x-2 py-2.5 px-4 font-bold text-sm rounded-xl transition-all ${
               activeTab === 'participants'
-                ? 'border-primaryEmerald text-primaryEmerald'
-                : 'border-transparent text-textSecondary hover:text-textMain'
+                ? 'bg-white text-blue-600 shadow-sm'
+                : 'text-slate-500 hover:text-slate-900'
             }`}
           >
             <Users className="w-4 h-4" />
-            <span>Registered Participants ({participants.length})</span>
+            <span>Participants ({participants.length})</span>
           </button>
         </div>
 
@@ -349,20 +352,20 @@ export const CompetitionDetailPage = () => {
           <div>
             {/* Filter Bar */}
             {submissions.length > 0 && (
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 bg-cardDark/60 p-4 rounded-2xl border border-borderDark">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="text-xs font-bold text-textSecondary flex items-center gap-1.5 uppercase tracking-wider">
-                    <Filter className="w-4 h-4 text-primaryEmerald" />
+                  <span className="text-xs font-bold text-slate-500 flex items-center gap-1.5 uppercase tracking-wider">
+                    <Filter className="w-4 h-4 text-blue-600" />
                     Filters:
                   </span>
 
                   {/* Project Type Filter */}
-                  <div className="flex flex-wrap gap-1.5 bg-bgDark p-1 rounded-xl border border-borderDark text-xs">
+                  <div className="flex flex-wrap gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
                     <button
                       type="button"
                       onClick={() => setTypeFilter('all')}
                       className={`px-3 py-1 rounded-lg font-semibold transition-colors ${
-                        typeFilter === 'all' ? 'bg-cardDark text-primaryEmerald shadow-sm' : 'text-textSecondary hover:text-textMain'
+                        typeFilter === 'all' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       All Types ({submissions.length})
@@ -371,7 +374,7 @@ export const CompetitionDetailPage = () => {
                       type="button"
                       onClick={() => setTypeFilter('software')}
                       className={`px-3 py-1 rounded-lg font-semibold transition-colors ${
-                        typeFilter === 'software' ? 'bg-cardDark text-primaryEmerald shadow-sm' : 'text-textSecondary hover:text-textMain'
+                        typeFilter === 'software' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       Software
@@ -380,7 +383,7 @@ export const CompetitionDetailPage = () => {
                       type="button"
                       onClick={() => setTypeFilter('hardware')}
                       className={`px-3 py-1 rounded-lg font-semibold transition-colors ${
-                        typeFilter === 'hardware' ? 'bg-cardDark text-primaryEmerald shadow-sm' : 'text-textSecondary hover:text-textMain'
+                        typeFilter === 'hardware' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       Hardware
@@ -389,7 +392,7 @@ export const CompetitionDetailPage = () => {
                       type="button"
                       onClick={() => setTypeFilter('hybrid')}
                       className={`px-3 py-1 rounded-lg font-semibold transition-colors ${
-                        typeFilter === 'hybrid' ? 'bg-cardDark text-primaryEmerald shadow-sm' : 'text-textSecondary hover:text-textMain'
+                        typeFilter === 'hybrid' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       Hybrid
@@ -398,12 +401,12 @@ export const CompetitionDetailPage = () => {
                 </div>
 
                 {/* AI & Similarity Filter */}
-                <div className="flex flex-wrap gap-1.5 bg-bgDark p-1 rounded-xl border border-borderDark text-xs">
+                <div className="flex flex-wrap gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
                   <button
                     type="button"
                     onClick={() => setAiFilter('all')}
                     className={`px-3 py-1 rounded-lg font-semibold transition-colors ${
-                      aiFilter === 'all' ? 'bg-cardDark text-purple-400 shadow-sm' : 'text-textSecondary hover:text-textMain'
+                      aiFilter === 'all' ? 'bg-white text-purple-600 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     All AI States
@@ -412,7 +415,7 @@ export const CompetitionDetailPage = () => {
                     type="button"
                     onClick={() => setAiFilter('ai_analyzed')}
                     className={`px-3 py-1 rounded-lg font-semibold transition-colors ${
-                      aiFilter === 'ai_analyzed' ? 'bg-cardDark text-purple-400 shadow-sm' : 'text-textSecondary hover:text-textMain'
+                      aiFilter === 'ai_analyzed' ? 'bg-white text-purple-600 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     AI Analyzed ({aiAnalyses.length})
@@ -421,7 +424,7 @@ export const CompetitionDetailPage = () => {
                     type="button"
                     onClick={() => setAiFilter('high_similarity')}
                     className={`px-3 py-1 rounded-lg font-semibold transition-colors ${
-                      aiFilter === 'high_similarity' ? 'bg-amber-500/20 text-amber-300 font-bold' : 'text-textSecondary hover:text-textMain'
+                      aiFilter === 'high_similarity' ? 'bg-rose-100 text-rose-700 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
                     ⚠️ High Similarity ({aiAnalyses.filter(a => a.similarity_data?.risk_level === 'high').length})
@@ -431,13 +434,13 @@ export const CompetitionDetailPage = () => {
             )}
 
             {filteredSubmissions.length === 0 ? (
-              <Card className="text-center py-12 border-dashed border-borderDark">
-                <FileText className="w-12 h-12 text-textSecondary/40 mx-auto mb-3" />
-                <h3 className="text-lg font-bold text-textMain">No submissions matching current filter criteria</h3>
-                <p className="text-textSecondary text-sm mt-1">
+              <div className="bg-white border border-slate-200/80 rounded-3xl p-12 text-center shadow-sm">
+                <FileText className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+                <h3 className="text-lg font-bold text-slate-900">No submissions matching current filter</h3>
+                <p className="text-slate-500 text-sm mt-1">
                   Try adjusting the project type or AI analysis state filters above.
                 </p>
-              </Card>
+              </div>
             ) : (
               <div className="space-y-6">
                 {filteredSubmissions.map((sub) => {
@@ -450,59 +453,64 @@ export const CompetitionDetailPage = () => {
                   const isHighSimilarity = aiRecord?.similarity_data?.risk_level === 'high';
 
                   return (
-                    <Card key={sub.id} hoverEffect className={`border-borderDark/80 ${isHighSimilarity ? 'border-amber-500/50 bg-amber-950/10' : ''}`}>
+                    <div
+                      key={sub.id}
+                      className={`bg-white border rounded-3xl p-6 sm:p-7 shadow-sm hover:shadow-xl hover:border-blue-300 hover:shadow-blue-500/5 transition-all duration-300 ${
+                        isHighSimilarity ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200/80'
+                      }`}
+                    >
                       {/* High Similarity Warning Banner */}
                       {isHighSimilarity && (
-                        <div className="mb-4 p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-between gap-3 text-amber-300 text-xs font-semibold">
+                        <div className="mb-4 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-3 text-rose-800 text-xs font-semibold">
                           <div className="flex items-center space-x-2">
-                            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+                            <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
                             <span>⚠️ High Conceptual Similarity Detected ({aiRecord.similarity_data.similarity_percentage}%)</span>
                           </div>
-                          <span className="text-textSecondary text-[11px] font-normal hidden sm:inline">
+                          <span className="text-rose-600 text-[11px] font-normal hidden sm:inline">
                             Review recommended before final evaluation
                           </span>
                         </div>
                       )}
 
-                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4 pb-4 border-b border-borderDark/60">
+                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-100">
                         <div>
                           <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                            <h3 className="text-xl font-bold text-textMain tracking-tight">
+                            <h3 className="text-xl font-bold text-slate-900 tracking-tight">
                               {sub.project_title}
                             </h3>
                             <Badge variant="submitted">Submitted</Badge>
 
                             {/* Project Type Badge */}
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-bgDark border border-borderDark text-textMain">
-                              {sub.project_type === 'software' && <Monitor className="w-3.5 h-3.5 text-primaryEmerald mr-1.5" />}
-                              {sub.project_type === 'hardware' && <Cpu className="w-3.5 h-3.5 text-accentEmerald mr-1.5" />}
-                              {sub.project_type === 'hybrid' && <Layers className="w-3.5 h-3.5 text-blue-400 mr-1.5" />}
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 border border-slate-200 text-slate-800">
+                              {sub.project_type === 'software' && <Monitor className="w-3.5 h-3.5 text-blue-600 mr-1.5" />}
+                              {sub.project_type === 'hardware' && <Cpu className="w-3.5 h-3.5 text-amber-600 mr-1.5" />}
+                              {sub.project_type === 'hybrid' && <Layers className="w-3.5 h-3.5 text-purple-600 mr-1.5" />}
                               {projectTypeLabel}
                             </span>
 
                             {/* AI Suggested Score Badge */}
                             {aiRecord ? (
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/15 border border-purple-500/40 text-purple-300">
-                                <Sparkles className="w-3.5 h-3.5 mr-1 text-purple-400" />
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-50 border border-purple-200 text-purple-700">
+                                <Sparkles className="w-3.5 h-3.5 mr-1 text-purple-600" />
                                 AI Suggested: {aiRecord.ai_suggested_scores?.total_score || '38'}/50
                               </span>
                             ) : (
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-bgDark border border-borderDark text-textSecondary">
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 border border-slate-200 text-slate-500">
                                 AI Not Analyzed
                               </span>
                             )}
 
                             {/* Official Human Evaluation Badge */}
                             {existingEval ? (
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-primaryEmerald/15 border border-primaryEmerald/40 text-primaryEmerald">
-                                <Star className="w-3.5 h-3.5 mr-1 text-primaryEmerald fill-primaryEmerald" />
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-700">
+                                <Star className="w-3.5 h-3.5 mr-1 text-emerald-600 fill-emerald-600" />
                                 Official Score: {existingEval.total_score}/50
                               </span>
                             ) : null}
                           </div>
 
-                          <p className="text-xs text-textSecondary">
-                            Submitted by <span className="text-textMain font-semibold">{sub.participants?.full_name || 'Participant'}</span>
+                          <p className="text-xs text-slate-500">
+                            Submitted by <span className="text-slate-900 font-semibold">{sub.participants?.full_name || 'Participant'}</span>
                             {sub.participants?.team_name ? ` • Team: ${sub.participants.team_name}` : ''}
                             {` • ${formatDate(sub.created_at)}`}
                           </p>
@@ -515,9 +523,9 @@ export const CompetitionDetailPage = () => {
                               href={sub.github_url}
                               target="_blank"
                               rel="noreferrer"
-                              className="flex items-center space-x-1.5 px-3 py-1.5 bg-bgDark hover:bg-borderDark/60 border border-borderDark rounded-xl text-xs font-semibold text-textMain transition-colors"
+                              className="flex items-center space-x-1.5 px-3 py-2 bg-white hover:bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 transition-colors shadow-sm"
                             >
-                              <Github className="w-4 h-4 text-textSecondary" />
+                              <Github className="w-4 h-4 text-slate-500" />
                               <span>GitHub</span>
                             </a>
                           )}
@@ -527,7 +535,7 @@ export const CompetitionDetailPage = () => {
                               href={sub.demo_url}
                               target="_blank"
                               rel="noreferrer"
-                              className="flex items-center space-x-1.5 px-3 py-1.5 bg-primaryEmerald/10 hover:bg-primaryEmerald/20 border border-primaryEmerald/30 rounded-xl text-xs font-semibold text-primaryEmerald transition-colors"
+                              className="flex items-center space-x-1.5 px-3 py-2 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl text-xs font-semibold text-blue-700 transition-colors shadow-sm"
                             >
                               <ExternalLink className="w-4 h-4" />
                               <span>Live Demo</span>
@@ -539,10 +547,10 @@ export const CompetitionDetailPage = () => {
                             type="button"
                             onClick={() => handleRunAIAnalysis(sub)}
                             disabled={isAnalyzing}
-                            className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all border ${
+                            className={`flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border shadow-sm ${
                               aiRecord
-                                ? 'bg-purple-950/40 hover:bg-purple-900/60 border-purple-500/40 text-purple-300'
-                                : 'bg-purple-600 hover:bg-purple-500 border-purple-500 text-white'
+                                ? 'bg-purple-50 hover:bg-purple-100 border-purple-200 text-purple-700'
+                                : 'bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 border-transparent text-white'
                             }`}
                           >
                             <Sparkles className={`w-3.5 h-3.5 ${isAnalyzing ? 'animate-spin' : ''}`} />
@@ -551,7 +559,7 @@ export const CompetitionDetailPage = () => {
 
                           {/* Human Evaluate Button */}
                           <Button
-                            variant={existingEval ? 'outline' : 'primary'}
+                            variant={existingEval ? 'secondary' : 'primary'}
                             size="sm"
                             icon={existingEval ? Edit3 : Star}
                             onClick={() => handleOpenEvaluationModal(sub)}
@@ -562,21 +570,21 @@ export const CompetitionDetailPage = () => {
                       </div>
 
                       {/* Content Grid */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm mb-4">
-                        <div className="bg-bgDark/50 p-4 rounded-xl border border-borderDark/60">
-                          <span className="text-xs font-bold text-accentEmerald uppercase tracking-wider block mb-1">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mb-4">
+                        <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                          <span className="text-xs font-bold text-slate-900 uppercase tracking-wider block mb-1">
                             Problem Statement
                           </span>
-                          <p className="text-textSecondary leading-relaxed whitespace-pre-line">
+                          <p className="text-slate-600 leading-relaxed whitespace-pre-line text-xs">
                             {sub.problem_statement}
                           </p>
                         </div>
 
-                        <div className="bg-bgDark/50 p-4 rounded-xl border border-borderDark/60">
-                          <span className="text-xs font-bold text-primaryEmerald uppercase tracking-wider block mb-1">
+                        <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                          <span className="text-xs font-bold text-blue-700 uppercase tracking-wider block mb-1">
                             Proposed Solution
                           </span>
-                          <p className="text-textSecondary leading-relaxed whitespace-pre-line">
+                          <p className="text-slate-600 leading-relaxed whitespace-pre-line text-xs">
                             {sub.proposed_solution}
                           </p>
                         </div>
@@ -584,34 +592,34 @@ export const CompetitionDetailPage = () => {
 
                       {/* AI Structured Insight Box */}
                       {aiRecord && (
-                        <div className="p-4 rounded-xl bg-purple-950/20 border border-purple-500/30">
+                        <div className="p-5 rounded-2xl bg-gradient-to-br from-purple-50/80 to-blue-50/50 border border-purple-200/80 mb-4">
                           <div className="flex items-center justify-between mb-2">
-                            <div className="flex items-center space-x-2 text-xs font-bold text-purple-400 uppercase tracking-wider">
-                              <Sparkles className="w-4 h-4" />
+                            <div className="flex items-center space-x-2 text-xs font-bold text-purple-900 uppercase tracking-wider">
+                              <Sparkles className="w-4 h-4 text-purple-600" />
                               <span>AI Project Analysis & Similarity Report</span>
                             </div>
-                            <span className="text-[11px] font-mono text-purple-300 font-bold">
+                            <span className="text-xs font-mono text-purple-800 font-bold px-2.5 py-0.5 bg-white border border-purple-200 rounded-full shadow-sm">
                               Similarity: {aiRecord.similarity_data?.similarity_percentage || 0}% ({aiRecord.similarity_data?.risk_level?.toUpperCase() || 'LOW'})
                             </span>
                           </div>
 
-                          <p className="text-xs text-textSecondary leading-relaxed mb-3">
+                          <p className="text-xs text-slate-700 leading-relaxed mb-3 font-medium">
                             {aiRecord.ai_summary}
                           </p>
 
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs mb-3">
-                            <div className="bg-bgDark/60 p-3 rounded-lg border border-borderDark">
-                              <span className="font-bold text-primaryEmerald block mb-1">Key Strengths & Signals:</span>
-                              <ul className="list-disc list-inside text-textSecondary space-y-0.5">
+                            <div className="bg-white p-3.5 rounded-xl border border-purple-100 shadow-sm">
+                              <span className="font-bold text-emerald-700 block mb-1">Key Strengths & Signals:</span>
+                              <ul className="list-disc list-inside text-slate-600 space-y-0.5">
                                 {(aiRecord.analysis_json?.strengths || []).map((s, idx) => (
                                   <li key={idx}>{s}</li>
                                 ))}
                               </ul>
                             </div>
 
-                            <div className="bg-bgDark/60 p-3 rounded-lg border border-borderDark">
-                              <span className="font-bold text-amber-400 block mb-1">Similarity Check Note:</span>
-                              <p className="text-textSecondary leading-relaxed">
+                            <div className="bg-white p-3.5 rounded-xl border border-purple-100 shadow-sm">
+                              <span className="font-bold text-amber-700 block mb-1">Similarity Check Note:</span>
+                              <p className="text-slate-600 leading-relaxed">
                                 {aiRecord.similarity_data?.reason || 'No conceptual duplication detected.'}
                               </p>
                             </div>
@@ -619,18 +627,18 @@ export const CompetitionDetailPage = () => {
 
                           {/* Potentially Similar Projects Detail List */}
                           {aiRecord.similarity_data?.similar_projects && aiRecord.similarity_data.similar_projects.length > 0 ? (
-                            <div className="bg-bgDark/80 p-3 rounded-lg border border-borderDark text-xs mt-2">
-                              <span className="font-bold text-amber-300 block mb-2 uppercase tracking-wider">
+                            <div className="bg-white p-4 rounded-xl border border-amber-200 text-xs mt-3 shadow-sm">
+                              <span className="font-bold text-amber-800 block mb-2 uppercase tracking-wider">
                                 Potentially Similar Projects in this Event ({aiRecord.similarity_data.similar_projects.length})
                               </span>
                               <div className="space-y-2">
                                 {aiRecord.similarity_data.similar_projects.map((proj, idx) => (
-                                  <div key={idx} className="p-2.5 bg-cardDark rounded-lg border border-borderDark/60">
-                                    <div className="flex items-center justify-between font-bold text-textMain">
+                                  <div key={idx} className="p-3 bg-amber-50/50 rounded-lg border border-amber-100">
+                                    <div className="flex items-center justify-between font-bold text-slate-900">
                                       <span>{idx + 1}. "{proj.project_title}"</span>
-                                      <span className="text-amber-400 font-mono">Similarity: {proj.similarity_percentage}% ({proj.risk_level?.toUpperCase()})</span>
+                                      <span className="text-amber-700 font-mono">Similarity: {proj.similarity_percentage}% ({proj.risk_level?.toUpperCase()})</span>
                                     </div>
-                                    <p className="text-textSecondary text-[11px] mt-1">
+                                    <p className="text-slate-600 text-[11px] mt-1">
                                       Reason: {proj.reason}
                                     </p>
                                   </div>
@@ -643,20 +651,20 @@ export const CompetitionDetailPage = () => {
 
                       {/* Tech Stack */}
                       {techList.length > 0 && (
-                        <div className="mt-4 pt-3 flex flex-wrap items-center gap-2">
-                          <Code className="w-4 h-4 text-textSecondary mr-1" />
-                          <span className="text-xs font-semibold text-textSecondary">Tech Stack:</span>
+                        <div className="mt-4 pt-3 flex flex-wrap items-center gap-2 border-t border-slate-100">
+                          <Code className="w-4 h-4 text-slate-400 mr-1" />
+                          <span className="text-xs font-semibold text-slate-500">Tech Stack:</span>
                           {techList.map((tech, idx) => (
                             <span
                               key={idx}
-                              className="px-2.5 py-0.5 rounded-lg bg-bgDark border border-borderDark text-xs font-medium text-textMain"
+                              className="px-2.5 py-0.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700"
                             >
                               {tech}
                             </span>
                           ))}
                         </div>
                       )}
-                    </Card>
+                    </div>
                   );
                 })}
               </div>
@@ -667,34 +675,34 @@ export const CompetitionDetailPage = () => {
         {/* Tab Content 2: Rankings & Results */}
         {activeTab === 'rankings' && (
           <div className="space-y-6">
-            <Card className="p-0 overflow-hidden">
-              <div className="p-5 bg-cardDark border-b border-borderDark flex items-center justify-between">
+            <div className="bg-white border border-slate-200/80 rounded-3xl overflow-hidden shadow-sm">
+              <div className="p-6 bg-white border-b border-slate-100 flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-extrabold text-textMain flex items-center gap-2">
-                    <Trophy className="w-5 h-5 text-accentEmerald" />
+                  <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                    <Trophy className="w-5 h-5 text-blue-600" />
                     Official Competition Leaderboard
                   </h3>
-                  <p className="text-xs text-textSecondary mt-0.5">
+                  <p className="text-xs text-slate-500 mt-0.5">
                     Calculated scores and standings based on evaluated submissions.
                   </p>
                 </div>
-                <div className="text-xs font-semibold text-primaryEmerald bg-primaryEmerald/10 px-3 py-1 rounded-full border border-primaryEmerald/30">
+                <div className="text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                   {rankingsData.ranked.length} Projects Ranked
                 </div>
               </div>
 
               {rankingsData.ranked.length === 0 ? (
-                <div className="text-center py-12">
-                  <Award className="w-12 h-12 text-textSecondary/40 mx-auto mb-3" />
-                  <h3 className="text-lg font-bold text-textMain">No projects evaluated yet</h3>
-                  <p className="text-textSecondary text-sm mt-1">
-                    Evaluate project submissions in the Submissions Matrix tab to generate the official rankings.
+                <div className="text-center py-16">
+                  <Award className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+                  <h3 className="text-lg font-bold text-slate-900">No projects evaluated yet</h3>
+                  <p className="text-slate-500 text-sm mt-1">
+                    Evaluate project submissions in the Submissions tab to generate the official rankings.
                   </p>
                 </div>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm text-textSecondary">
-                    <thead className="bg-bgDark/90 text-xs text-textMain uppercase font-bold border-b border-borderDark">
+                  <table className="w-full text-left text-sm text-slate-600">
+                    <thead className="bg-slate-50 text-xs text-slate-700 uppercase font-bold border-b border-slate-200">
                       <tr>
                         <th className="px-6 py-4">Rank</th>
                         <th className="px-6 py-4">Project Title</th>
@@ -704,42 +712,42 @@ export const CompetitionDetailPage = () => {
                         <th className="px-6 py-4">Feedback</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-borderDark/60">
+                    <tbody className="divide-y divide-slate-100">
                       {rankingsData.ranked.map((item) => {
                         const projectTypeLabel = formatProjectType(item.project_type);
                         const isTop3 = item.rank <= 3;
 
                         return (
-                          <tr key={item.id} className={`hover:bg-bgDark/40 transition-colors ${isTop3 ? 'bg-primaryEmerald/5' : ''}`}>
-                            <td className="px-6 py-4 font-extrabold text-textMain">
+                          <tr key={item.id} className={`hover:bg-blue-50/40 transition-colors ${isTop3 ? 'bg-blue-50/20' : ''}`}>
+                            <td className="px-6 py-4 font-extrabold text-slate-900">
                               <span className="inline-flex items-center">
                                 {item.rank === 1 && <span className="text-xl mr-1.5" title="1st Place">🥇</span>}
                                 {item.rank === 2 && <span className="text-xl mr-1.5" title="2nd Place">🥈</span>}
                                 {item.rank === 3 && <span className="text-xl mr-1.5" title="3rd Place">🥉</span>}
-                                <span className={isTop3 ? 'text-primaryEmerald font-extrabold text-base' : 'text-textMain'}>
+                                <span className={isTop3 ? 'text-blue-600 font-extrabold text-base' : 'text-slate-900'}>
                                   #{item.rank}
                                 </span>
                               </span>
                             </td>
-                            <td className="px-6 py-4 font-bold text-textMain">{item.project_title}</td>
+                            <td className="px-6 py-4 font-bold text-slate-900">{item.project_title}</td>
                             <td className="px-6 py-4">
-                              <span className="font-semibold text-textMain">{item.participants?.full_name || 'Participant'}</span>
+                              <span className="font-semibold text-slate-900">{item.participants?.full_name || 'Participant'}</span>
                               {item.participants?.team_name ? (
-                                <span className="block text-xs text-textSecondary">Team: {item.participants.team_name}</span>
+                                <span className="block text-xs text-slate-500">Team: {item.participants.team_name}</span>
                               ) : null}
                             </td>
                             <td className="px-6 py-4">
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-bgDark border border-borderDark text-textMain">
-                                {item.project_type === 'software' && <Monitor className="w-3.5 h-3.5 text-primaryEmerald mr-1.5" />}
-                                {item.project_type === 'hardware' && <Cpu className="w-3.5 h-3.5 text-accentEmerald mr-1.5" />}
-                                {item.project_type === 'hybrid' && <Layers className="w-3.5 h-3.5 text-blue-400 mr-1.5" />}
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 border border-slate-200 text-slate-800">
+                                {item.project_type === 'software' && <Monitor className="w-3.5 h-3.5 text-blue-600 mr-1.5" />}
+                                {item.project_type === 'hardware' && <Cpu className="w-3.5 h-3.5 text-amber-600 mr-1.5" />}
+                                {item.project_type === 'hybrid' && <Layers className="w-3.5 h-3.5 text-purple-600 mr-1.5" />}
                                 {projectTypeLabel}
                               </span>
                             </td>
-                            <td className="px-6 py-4 font-mono font-bold text-accentEmerald text-base">
-                              {item.total_score} <span className="text-xs text-textSecondary font-normal">/ 50</span>
+                            <td className="px-6 py-4 font-mono font-bold text-blue-600 text-base">
+                              {item.total_score} <span className="text-xs text-slate-500 font-normal">/ 50</span>
                             </td>
-                            <td className="px-6 py-4 text-xs max-w-xs truncate text-textSecondary">
+                            <td className="px-6 py-4 text-xs max-w-xs truncate text-slate-500">
                               {item.evaluation?.feedback || '—'}
                             </td>
                           </tr>
@@ -749,10 +757,10 @@ export const CompetitionDetailPage = () => {
                   </table>
                 </div>
               )}
-            </Card>
+            </div>
 
             {rankingsData.unevaluated.length > 0 && (
-              <div className="text-xs text-textSecondary text-right">
+              <div className="text-xs text-slate-500 text-right">
                 {rankingsData.unevaluated.length} project(s) pending evaluation in this competition.
               </div>
             )}
@@ -761,116 +769,117 @@ export const CompetitionDetailPage = () => {
 
         {/* Tab Content 3: Participants Roster */}
         {activeTab === 'participants' && (
-          <Card className="p-0 overflow-hidden">
+          <div className="bg-white border border-slate-200/80 rounded-3xl overflow-hidden shadow-sm">
             {participants.length === 0 ? (
-              <div className="text-center py-12">
-                <Users className="w-12 h-12 text-textSecondary/40 mx-auto mb-3" />
-                <h3 className="text-lg font-bold text-textMain">No participants registered yet</h3>
+              <div className="text-center py-16">
+                <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+                <h3 className="text-lg font-bold text-slate-900">No participants registered yet</h3>
+                <p className="text-slate-500 text-sm mt-1">Share the competition join link to onboard participants.</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm text-textSecondary">
-                  <thead className="bg-bgDark/80 text-xs text-textMain uppercase font-bold border-b border-borderDark">
+                <table className="w-full text-left text-sm text-slate-600">
+                  <thead className="bg-slate-50 text-xs text-slate-700 uppercase font-bold border-b border-slate-200">
                     <tr>
                       <th className="px-6 py-4">Participant Name</th>
-                      <th className="px-6 py-4">Team Name (Event Specific)</th>
+                      <th className="px-6 py-4">Team Name</th>
                       <th className="px-6 py-4">Email</th>
                       <th className="px-6 py-4">Registration Date</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-borderDark/60">
+                  <tbody className="divide-y divide-slate-100">
                     {participants.map((part) => (
-                      <tr key={part.id} className="hover:bg-bgDark/40 transition-colors">
-                        <td className="px-6 py-4 font-semibold text-textMain flex items-center space-x-2">
-                          <UserCheck className="w-4 h-4 text-accentEmerald" />
+                      <tr key={part.id} className="hover:bg-slate-50/60 transition-colors">
+                        <td className="px-6 py-4 font-semibold text-slate-900 flex items-center space-x-2">
+                          <UserCheck className="w-4 h-4 text-blue-600" />
                           <span>{part.full_name}</span>
                         </td>
-                        <td className="px-6 py-4 font-semibold text-textMain">{part.team_name || '—'}</td>
-                        <td className="px-6 py-4 font-mono text-xs">{part.email}</td>
-                        <td className="px-6 py-4 text-xs">{formatDate(part.created_at)}</td>
+                        <td className="px-6 py-4 font-semibold text-slate-800">{part.team_name || '—'}</td>
+                        <td className="px-6 py-4 font-mono text-xs text-slate-500">{part.email}</td>
+                        <td className="px-6 py-4 text-xs text-slate-500">{formatDate(part.created_at)}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             )}
-          </Card>
+          </div>
         )}
       </main>
 
-      {/* EVALUATION MODAL WITH SEPARATE AI SUGGESTIONS VS HUMAN JUDGE SCORES */}
+      {/* EVALUATION MODAL */}
       {evalModalSub && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto">
-          <div className="w-full max-w-2xl bg-cardDark border border-borderDark rounded-2xl shadow-2xl overflow-hidden my-8">
-            <div className="p-5 border-b border-borderDark flex items-center justify-between bg-bgDark">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm overflow-y-auto">
+          <div className="w-full max-w-2xl bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden my-8 animate-fadeIn">
+            <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
               <div>
-                <h3 className="text-lg font-extrabold text-textMain flex items-center gap-2">
-                  <Star className="w-5 h-5 text-primaryEmerald fill-primaryEmerald" />
+                <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                  <Star className="w-5 h-5 text-blue-600 fill-blue-600" />
                   Official Project Evaluation & AI Assistant
                 </h3>
-                <p className="text-xs text-textSecondary mt-0.5">
-                  Project: <strong className="text-textMain">{evalModalSub.project_title}</strong>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Project: <strong className="text-slate-900">{evalModalSub.project_title}</strong>
                 </p>
               </div>
 
               <button
                 type="button"
                 onClick={() => setEvalModalSub(null)}
-                className="p-1 rounded-lg text-textSecondary hover:text-textMain hover:bg-borderDark/60 transition-colors"
+                className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveEvaluation} className="p-6 space-y-5">
+            <form onSubmit={handleSaveEvaluation} className="p-6 sm:p-8 space-y-6">
               {/* AI Suggested Evaluation vs Human Judge Box */}
               {aiMap.get(evalModalSub.id) ? (
-                <div className="p-4 rounded-xl bg-purple-950/25 border border-purple-500/40 space-y-3">
+                <div className="p-5 rounded-2xl bg-gradient-to-br from-purple-50 to-blue-50 border border-purple-200 space-y-3 shadow-sm">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-purple-300 uppercase tracking-wider flex items-center gap-1.5">
-                      <Sparkles className="w-4 h-4 text-purple-400" />
+                    <span className="text-xs font-bold text-purple-900 uppercase tracking-wider flex items-center gap-1.5">
+                      <Sparkles className="w-4 h-4 text-purple-600" />
                       AI Suggested Evaluation (Assistant)
                     </span>
                     <button
                       type="button"
                       onClick={() => handleApplyAISuggestedScores(aiMap.get(evalModalSub.id))}
-                      className="px-3 py-1 bg-purple-600 hover:bg-purple-500 text-white rounded-lg text-xs font-bold transition-colors"
+                      className="px-3.5 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm active:scale-95"
                     >
                       Apply AI Scores to Form
                     </button>
                   </div>
 
                   {/* AI Suggested Breakdown */}
-                  <div className="grid grid-cols-5 gap-2 text-center text-xs font-mono bg-bgDark/80 p-2.5 rounded-lg border border-borderDark">
+                  <div className="grid grid-cols-5 gap-2 text-center text-xs font-mono bg-white p-3 rounded-xl border border-purple-100 shadow-sm">
                     <div>
-                      <span className="text-[10px] text-textSecondary block font-sans">Innovation</span>
-                      <strong className="text-purple-300">{aiMap.get(evalModalSub.id).ai_suggested_scores?.innovation_score}/10</strong>
+                      <span className="text-[10px] text-slate-500 block font-sans">Innovation</span>
+                      <strong className="text-purple-700 font-bold">{aiMap.get(evalModalSub.id).ai_suggested_scores?.innovation_score}/10</strong>
                     </div>
                     <div>
-                      <span className="text-[10px] text-textSecondary block font-sans">Technical</span>
-                      <strong className="text-purple-300">{aiMap.get(evalModalSub.id).ai_suggested_scores?.technical_score}/10</strong>
+                      <span className="text-[10px] text-slate-500 block font-sans">Technical</span>
+                      <strong className="text-purple-700 font-bold">{aiMap.get(evalModalSub.id).ai_suggested_scores?.technical_score}/10</strong>
                     </div>
                     <div>
-                      <span className="text-[10px] text-textSecondary block font-sans">Problem</span>
-                      <strong className="text-purple-300">{aiMap.get(evalModalSub.id).ai_suggested_scores?.problem_solving_score}/10</strong>
+                      <span className="text-[10px] text-slate-500 block font-sans">Problem</span>
+                      <strong className="text-purple-700 font-bold">{aiMap.get(evalModalSub.id).ai_suggested_scores?.problem_solving_score}/10</strong>
                     </div>
                     <div>
-                      <span className="text-[10px] text-textSecondary block font-sans">Execution</span>
-                      <strong className="text-purple-300">{aiMap.get(evalModalSub.id).ai_suggested_scores?.execution_score}/10</strong>
+                      <span className="text-[10px] text-slate-500 block font-sans">Execution</span>
+                      <strong className="text-purple-700 font-bold">{aiMap.get(evalModalSub.id).ai_suggested_scores?.execution_score}/10</strong>
                     </div>
                     <div>
-                      <span className="text-[10px] text-textSecondary block font-sans">Presentation</span>
-                      <strong className="text-purple-300">{aiMap.get(evalModalSub.id).ai_suggested_scores?.presentation_score}/10</strong>
+                      <span className="text-[10px] text-slate-500 block font-sans">Presentation</span>
+                      <strong className="text-purple-700 font-bold">{aiMap.get(evalModalSub.id).ai_suggested_scores?.presentation_score}/10</strong>
                     </div>
                   </div>
                 </div>
               ) : (
-                <div className="p-3 rounded-xl bg-bgDark border border-borderDark flex items-center justify-between">
-                  <span className="text-xs text-textSecondary">AI evaluation has not been run for this submission yet.</span>
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs">
+                  <span className="text-slate-600">AI evaluation has not been run for this submission yet.</span>
                   <button
                     type="button"
                     onClick={() => handleRunAIAnalysis(evalModalSub)}
-                    className="px-3 py-1 bg-purple-600 hover:bg-purple-500 text-white rounded-lg text-xs font-bold transition-colors"
+                    className="px-3.5 py-1.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm"
                   >
                     Run AI Analysis
                   </button>
@@ -879,18 +888,18 @@ export const CompetitionDetailPage = () => {
 
               {/* Human Judge Score Inputs */}
               <div>
-                <span className="text-xs font-extrabold uppercase text-primaryEmerald tracking-wider block mb-3">
+                <span className="text-xs font-bold uppercase text-slate-900 tracking-wider block mb-3">
                   Human Judge Official Evaluation (Final Authority)
                 </span>
 
                 <div className="space-y-3">
                   {/* 1. Innovation */}
-                  <div className="flex items-center justify-between bg-bgDark/50 p-3 rounded-xl border border-borderDark/60">
+                  <div className="flex items-center justify-between bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
                     <div>
-                      <label className="block text-xs font-bold text-textMain uppercase tracking-wider">
+                      <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">
                         Innovation (0–10)
                       </label>
-                      <span className="text-xs text-textSecondary">Originality & novelty of the idea</span>
+                      <span className="text-xs text-slate-500">Originality & novelty of the idea</span>
                     </div>
                     <input
                       type="number"
@@ -898,18 +907,18 @@ export const CompetitionDetailPage = () => {
                       max="10"
                       value={evalForm.innovationScore}
                       onChange={(e) => handleScoreChange('innovationScore', e.target.value)}
-                      className="w-16 text-center font-mono font-bold py-1.5 bg-bgDark border border-borderDark rounded-xl text-primaryEmerald text-base focus:outline-none focus:border-primaryEmerald"
+                      className="w-16 text-center font-mono font-bold py-2 bg-white border border-slate-200 rounded-xl text-blue-600 text-base focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 shadow-sm"
                       required
                     />
                   </div>
 
                   {/* 2. Technical Implementation */}
-                  <div className="flex items-center justify-between bg-bgDark/50 p-3 rounded-xl border border-borderDark/60">
+                  <div className="flex items-center justify-between bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
                     <div>
-                      <label className="block text-xs font-bold text-textMain uppercase tracking-wider">
+                      <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">
                         Technical Implementation (0–10)
                       </label>
-                      <span className="text-xs text-textSecondary">Code quality, architecture & engineering</span>
+                      <span className="text-xs text-slate-500">Code quality, architecture & engineering</span>
                     </div>
                     <input
                       type="number"
@@ -917,18 +926,18 @@ export const CompetitionDetailPage = () => {
                       max="10"
                       value={evalForm.technicalScore}
                       onChange={(e) => handleScoreChange('technicalScore', e.target.value)}
-                      className="w-16 text-center font-mono font-bold py-1.5 bg-bgDark border border-borderDark rounded-xl text-primaryEmerald text-base focus:outline-none focus:border-primaryEmerald"
+                      className="w-16 text-center font-mono font-bold py-2 bg-white border border-slate-200 rounded-xl text-blue-600 text-base focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 shadow-sm"
                       required
                     />
                   </div>
 
                   {/* 3. Problem Solving */}
-                  <div className="flex items-center justify-between bg-bgDark/50 p-3 rounded-xl border border-borderDark/60">
+                  <div className="flex items-center justify-between bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
                     <div>
-                      <label className="block text-xs font-bold text-textMain uppercase tracking-wider">
+                      <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">
                         Problem Solving (0–10)
                       </label>
-                      <span className="text-xs text-textSecondary">Impact & effectiveness of the solution</span>
+                      <span className="text-xs text-slate-500">Impact & effectiveness of the solution</span>
                     </div>
                     <input
                       type="number"
@@ -936,18 +945,18 @@ export const CompetitionDetailPage = () => {
                       max="10"
                       value={evalForm.problemSolvingScore}
                       onChange={(e) => handleScoreChange('problemSolvingScore', e.target.value)}
-                      className="w-16 text-center font-mono font-bold py-1.5 bg-bgDark border border-borderDark rounded-xl text-primaryEmerald text-base focus:outline-none focus:border-primaryEmerald"
+                      className="w-16 text-center font-mono font-bold py-2 bg-white border border-slate-200 rounded-xl text-blue-600 text-base focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 shadow-sm"
                       required
                     />
                   </div>
 
                   {/* 4. Project Execution */}
-                  <div className="flex items-center justify-between bg-bgDark/50 p-3 rounded-xl border border-borderDark/60">
+                  <div className="flex items-center justify-between bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
                     <div>
-                      <label className="block text-xs font-bold text-textMain uppercase tracking-wider">
+                      <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">
                         Project Execution (0–10)
                       </label>
-                      <span className="text-xs text-textSecondary">Working demo, completeness & execution</span>
+                      <span className="text-xs text-slate-500">Working demo, completeness & execution</span>
                     </div>
                     <input
                       type="number"
@@ -955,18 +964,18 @@ export const CompetitionDetailPage = () => {
                       max="10"
                       value={evalForm.executionScore}
                       onChange={(e) => handleScoreChange('executionScore', e.target.value)}
-                      className="w-16 text-center font-mono font-bold py-1.5 bg-bgDark border border-borderDark rounded-xl text-primaryEmerald text-base focus:outline-none focus:border-primaryEmerald"
+                      className="w-16 text-center font-mono font-bold py-2 bg-white border border-slate-200 rounded-xl text-blue-600 text-base focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 shadow-sm"
                       required
                     />
                   </div>
 
                   {/* 5. Presentation */}
-                  <div className="flex items-center justify-between bg-bgDark/50 p-3 rounded-xl border border-borderDark/60">
+                  <div className="flex items-center justify-between bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
                     <div>
-                      <label className="block text-xs font-bold text-textMain uppercase tracking-wider">
+                      <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">
                         Presentation & Pitch (0–10)
                       </label>
-                      <span className="text-xs text-textSecondary">Clarity of explanation & demonstration</span>
+                      <span className="text-xs text-slate-500">Clarity of explanation & demonstration</span>
                     </div>
                     <input
                       type="number"
@@ -974,7 +983,7 @@ export const CompetitionDetailPage = () => {
                       max="10"
                       value={evalForm.presentationScore}
                       onChange={(e) => handleScoreChange('presentationScore', e.target.value)}
-                      className="w-16 text-center font-mono font-bold py-1.5 bg-bgDark border border-borderDark rounded-xl text-primaryEmerald text-base focus:outline-none focus:border-primaryEmerald"
+                      className="w-16 text-center font-mono font-bold py-2 bg-white border border-slate-200 rounded-xl text-blue-600 text-base focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 shadow-sm"
                       required
                     />
                   </div>
@@ -982,18 +991,18 @@ export const CompetitionDetailPage = () => {
               </div>
 
               {/* Total Score Indicator */}
-              <div className="p-4 bg-primaryEmerald/10 border border-primaryEmerald/30 rounded-xl flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase text-primaryEmerald tracking-wider">
+              <div className="p-4 bg-blue-50 border border-blue-200 rounded-2xl flex items-center justify-between">
+                <span className="text-xs font-bold uppercase text-blue-900 tracking-wider">
                   Official Human Judge Total
                 </span>
-                <span className="text-2xl font-black font-mono text-primaryEmerald">
-                  {currentTotal} <span className="text-sm font-normal text-textSecondary">/ 50</span>
+                <span className="text-2xl font-black font-mono text-blue-600">
+                  {currentTotal} <span className="text-sm font-normal text-slate-500">/ 50</span>
                 </span>
               </div>
 
               {/* Optional Feedback */}
               <div>
-                <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                   Judge Feedback (Optional)
                 </label>
                 <textarea
@@ -1001,7 +1010,7 @@ export const CompetitionDetailPage = () => {
                   value={evalForm.feedback}
                   onChange={(e) => setEvalForm(prev => ({ ...prev, feedback: e.target.value }))}
                   placeholder="Provide constructive feedback or recommendations for the team..."
-                  className="w-full px-3.5 py-2.5 bg-bgDark border border-borderDark rounded-xl text-textMain text-sm focus:outline-none focus:border-primaryEmerald"
+                  className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                 />
               </div>
 

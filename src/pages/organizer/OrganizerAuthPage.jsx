@@ -64,35 +64,40 @@ export const OrganizerAuthPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-bgDark">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900 relative overflow-hidden">
+      {/* Ambient Blue Radial Glows */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-b from-blue-500/10 via-cyan-400/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 left-10 w-72 h-72 bg-blue-400/5 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute top-1/4 right-10 w-80 h-80 bg-cyan-400/5 rounded-full blur-2xl pointer-events-none" />
+
       <Navbar />
 
-      <main className="flex-1 flex items-center justify-center p-4 py-12">
+      <main className="flex-1 flex items-center justify-center p-4 py-12 relative z-10">
         <div className="w-full max-w-md">
           {/* Header Badge */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-primaryEmerald/10 border border-primaryEmerald/30 text-primaryEmerald text-xs font-semibold mb-3">
-              <Shield className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold mb-3 shadow-sm">
+              <Shield className="w-3.5 h-3.5 text-blue-600" />
               <span>Organizer Management Portal</span>
             </div>
-            <h1 className="text-3xl font-extrabold text-textMain tracking-tight">
+            <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
               {isSignUp ? 'Create Organizer Account' : 'Organizer Login'}
             </h1>
-            <p className="text-textSecondary text-sm mt-2">
+            <p className="text-slate-600 text-sm mt-2">
               Manage your competitions, generate join links, and track participant submissions.
             </p>
           </div>
 
-          <Card className="shadow-2xl border-borderDark/80">
+          <Card className="shadow-xl border-slate-200/80 p-6 sm:p-8 bg-white">
             {/* Toggle Tabs */}
-            <div className="grid grid-cols-2 p-1 bg-bgDark rounded-xl border border-borderDark mb-6">
+            <div className="grid grid-cols-2 p-1.5 bg-slate-100/80 rounded-xl border border-slate-200/80 mb-6">
               <button
                 type="button"
                 onClick={() => setIsSignUp(false)}
                 className={`py-2 text-sm font-semibold rounded-lg transition-all ${
                   !isSignUp
-                    ? 'bg-cardDark text-primaryEmerald shadow-md'
-                    : 'text-textSecondary hover:text-textMain'
+                    ? 'bg-white text-blue-600 font-bold shadow-sm'
+                    : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
                 Login
@@ -102,8 +107,8 @@ export const OrganizerAuthPage = () => {
                 onClick={() => setIsSignUp(true)}
                 className={`py-2 text-sm font-semibold rounded-lg transition-all ${
                   isSignUp
-                    ? 'bg-cardDark text-primaryEmerald shadow-md'
-                    : 'text-textSecondary hover:text-textMain'
+                    ? 'bg-white text-blue-600 font-bold shadow-sm'
+                    : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
                 Register
@@ -114,36 +119,36 @@ export const OrganizerAuthPage = () => {
               {isSignUp && (
                 <>
                   <div>
-                    <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                       Full Name *
                     </label>
                     <div className="relative">
-                      <User className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                      <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                       <input
                         type="text"
                         name="fullName"
                         value={formData.fullName}
                         onChange={handleChange}
                         placeholder="Dr. Shyamganesh"
-                        className="w-full pl-10 pr-4 py-2.5 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors"
+                        className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                         required={isSignUp}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                       Organization / University
                     </label>
                     <div className="relative">
-                      <Building className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                      <Building className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                       <input
                         type="text"
                         name="organizationName"
                         value={formData.organizationName}
                         onChange={handleChange}
                         placeholder="IFET College of Engineering"
-                        className="w-full pl-10 pr-4 py-2.5 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors"
+                        className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                       />
                     </div>
                   </div>
@@ -151,36 +156,36 @@ export const OrganizerAuthPage = () => {
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                   Organizer Email *
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                  <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                   <input
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="organizer@institution.edu"
-                    className="w-full pl-10 pr-4 py-2.5 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors"
+                    className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-textSecondary uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                   Password *
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-textSecondary absolute left-3.5 top-3.5" />
+                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                   <input
                     type="password"
                     name="password"
                     value={formData.password}
                     onChange={handleChange}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-4 py-2.5 bg-bgDark border border-borderDark rounded-xl text-textMain placeholder-textSecondary/50 text-sm focus:outline-none focus:border-primaryEmerald transition-colors"
+                    className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all shadow-sm"
                     required
                   />
                 </div>

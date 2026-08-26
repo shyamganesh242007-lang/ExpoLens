@@ -11,14 +11,15 @@ export const Button = ({
   icon: Icon,
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primaryEmerald/50 disabled:opacity-50 disabled:cursor-not-allowed';
+  const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500/40 disabled:opacity-50 disabled:cursor-not-allowed';
 
   const variants = {
-    primary: 'bg-primaryEmerald hover:bg-accentEmerald text-bgDark shadow-lg shadow-primaryEmerald/15 active:scale-[0.99]',
-    secondary: 'bg-cardDark border border-borderDark hover:border-primaryEmerald/40 text-textMain hover:bg-borderDark/30',
-    outline: 'border border-primaryEmerald/40 text-primaryEmerald hover:bg-primaryEmerald/10',
-    ghost: 'text-textSecondary hover:text-textMain hover:bg-borderDark/40',
-    danger: 'bg-red-500/10 border border-red-500/30 text-red-400 hover:bg-red-500/20'
+    primary: 'bg-gradient-to-r from-[#2563EB] to-[#38BDF8] hover:from-blue-700 hover:to-cyan-500 text-white shadow-lg shadow-blue-500/25 hover:shadow-blue-500/35 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99]',
+    secondary: 'bg-white border border-blue-500/30 text-blue-600 hover:bg-blue-50/70 hover:border-blue-500/50 shadow-sm active:scale-[0.99]',
+    outline: 'border border-blue-600/40 text-blue-600 hover:bg-blue-50 shadow-sm active:scale-[0.99]',
+    ghost: 'text-slate-600 hover:text-slate-900 hover:bg-slate-100',
+    danger: 'bg-red-50 border border-red-200 text-red-600 hover:bg-red-100',
+    success: 'bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100'
   };
 
   const sizes = {

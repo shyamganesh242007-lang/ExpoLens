@@ -4,14 +4,14 @@ import { Loader2 } from 'lucide-react';
 export const LoadingSpinner = ({ label = 'Loading...', fullScreen = false }) => {
   const content = (
     <div className="flex flex-col items-center justify-center p-8 space-y-3">
-      <Loader2 className="w-8 h-8 text-primaryEmerald animate-spin" />
-      {label && <p className="text-sm font-medium text-textSecondary">{label}</p>}
+      <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
+      {label && <p className="text-sm font-medium text-slate-500">{label}</p>}
     </div>
   );
 
   if (fullScreen) {
     return (
-      <div className="min-h-screen bg-bgDark flex items-center justify-center">
+      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
         {content}
       </div>
     );

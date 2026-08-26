@@ -1,35 +1,56 @@
 import React from 'react';
-import { Sparkles, ShieldCheck, Cpu } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import logo from '../../assets/vite.svg';
 
 export const Footer = () => {
   return (
-    <footer className="bg-bgDark border-t border-borderDark mt-auto py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-          <div className="flex items-center space-x-2">
-            <div className="w-6 h-6 rounded-lg bg-primaryEmerald/20 flex items-center justify-center">
-              <Sparkles className="w-3.5 h-3.5 text-primaryEmerald" />
-            </div>
-            <span className="text-sm font-bold text-textMain">ExpoLens AI</span>
-            <span className="text-xs text-textSecondary">— Multi-Event Competition & AI Evaluation Platform</span>
+    <footer className="bg-white border-t border-slate-200/80 mt-auto text-slate-500">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Logo & Tagline */}
+          <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-3 text-center sm:text-left">
+            <Link to="/" className="flex items-center space-x-2.5 group">
+              <img
+                src={logo}
+                alt="ExpoLens Logo"
+                className="w-7 h-7 object-cover rounded-lg group-hover:scale-105 transition-transform"
+              />
+              <span className="text-base font-extrabold tracking-tight text-slate-900">
+                ExpoLens <span className="text-[#84CC16]">AI</span>
+              </span>
+            </Link>
+            <span className="hidden sm:inline text-slate-300">•</span>
+            <p className="text-xs text-slate-500 font-medium">
+              Multi-Event Competition Management & AI Evaluation Platform
+            </p>
           </div>
 
-          <div className="flex items-center space-x-6 text-xs text-textSecondary">
-            <div className="flex items-center space-x-1.5">
-              <ShieldCheck className="w-4 h-4 text-accentEmerald" />
-              <span>Multi-Tenant RLS Security</span>
-            </div>
-            <div className="flex items-center space-x-1.5">
-              <Cpu className="w-4 h-4 text-primaryEmerald" />
-              <span>AI Analysis Ready</span>
-            </div>
-          </div>
-
-          <div className="text-xs text-textSecondary">
-            © {new Date().getFullYear()} ExpoLens AI. All rights reserved.
+          {/* Legal / Contact Links & Admin */}
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-slate-500 font-medium">
+            <Link to="/privacy" className="hover:text-blue-600 transition-colors">
+              Privacy Policy
+            </Link>
+            <span className="text-slate-300">•</span>
+            <Link to="/terms" className="hover:text-blue-600 transition-colors">
+              Terms of Service
+            </Link>
+            <span className="text-slate-300">•</span>
+            <a
+              href="mailto:shyamganesh242007@gmail.com"
+              className="hover:text-blue-600 transition-colors"
+            >
+              Contact
+            </a>
+            <span className="text-slate-300">•</span>
+            <Link to="/admin/login" className="hover:text-blue-600 text-slate-500 font-semibold transition-colors">
+              Admin
+            </Link>
+            <span className="hidden sm:inline text-slate-300">•</span>
+            <span className="text-slate-400">© {new Date().getFullYear()} ExpoLens AI. All rights reserved.</span>
           </div>
         </div>
       </div>
     </footer>
   );
 };
+
