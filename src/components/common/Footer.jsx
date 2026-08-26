@@ -36,7 +36,9 @@ export const Footer = () => {
             </Link>
             <span className="text-slate-300">•</span>
             <a
-              href="mailto:shyamganesh242007@gmail.com"
+              href="https://shyamganesh242007-lang.github.io/shyam-studio/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hover:text-blue-600 transition-colors"
             >
               Contact
